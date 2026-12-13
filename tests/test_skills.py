@@ -57,6 +57,29 @@ class SkillShape(unittest.TestCase):
             with self.subTest(section=must):
                 self.assertIn(must, text)
 
+    def test_spec_covers_the_agreed_sections(self):
+        path = SKILLS / "spec" / "SKILL.md"
+        self.assertTrue(path.exists(), "spec skill is missing")
+        fields, text = front_matter(path)
+        self.assertNotEqual(fields.get("disable-model-invocation"), "true")
+        text = text.lower()
+        for must in ("problem", "solution", "stories", "decisions", "testing",
+                     "out of scope", "open questions", "done when", "docs/specs/",
+                     "publish", "no new interview", "one pr"):
+            with self.subTest(section=must):
+                self.assertIn(must, text)
+
+    def test_tickets_covers_the_agreed_rules(self):
+        path = SKILLS / "tickets" / "SKILL.md"
+        self.assertTrue(path.exists(), "tickets skill is missing")
+        fields, text = front_matter(path)
+        self.assertNotEqual(fields.get("disable-model-invocation"), "true")
+        text = text.lower()
+        for must in ("blocked by", "one session", "end to end", "docs/tickets/",
+                     "approve", "publish", "expand", "contract", "checks", "spec"):
+            with self.subTest(rule=must):
+                self.assertIn(must, text)
+
 
 if __name__ == "__main__":
     unittest.main()

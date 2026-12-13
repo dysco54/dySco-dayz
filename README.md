@@ -15,6 +15,9 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 | Skill | What it does |
 |---|---|
 | [guard](skills/guard/SKILL.md) | Asks before destructive shell commands, blocks catastrophic ones |
+| [handoff](skills/handoff/SKILL.md) | Saves a handoff note so a fresh session can carry on the work (you run it with `/handoff`) |
+| [spec](skills/spec/SKILL.md) | Turns a settled design into a short spec with pass/fail checks |
+| [tickets](skills/tickets/SKILL.md) | Cuts a spec into one-session tickets with blocked-by links |
 
 More are on the way. Results are only stated here once measured.
 
