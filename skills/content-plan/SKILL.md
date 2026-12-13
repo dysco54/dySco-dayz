@@ -1,6 +1,6 @@
 ---
 name: content-plan
-description: Plans a business's content for 2-4 weeks - topics from real customer questions and what the business offers, a ledger to avoid repeats, posting slots, and which skill drafts each item. Use when asked for a content plan, calendar, "what should we post", or a month of posts. Never posts anything; ends with a draft plan to approve.
+description: Plans a business's content for 2-4 weeks: topics from real customer questions and what the business offers, a ledger to avoid repeats, posting slots, and which skill drafts each item. Use when asked for a content plan, calendar, "what should we post", or a month of posts. Never posts anything; ends with a draft plan to approve.
 ---
 
 # content-plan
