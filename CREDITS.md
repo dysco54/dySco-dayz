@@ -4,16 +4,16 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 
 | Source | Licence | Used in |
 |---|---|---|
-| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`); `spec`, `tickets` (checks from `spec` and `plan-eng-review`); `blast-radius` (checks from `review`); `qa` (from `qa`, `qa-only`) |
-| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | `tickets` (clean-up-first ordering); `blast-radius` (idea and proof ladder); `qa` (from `prove-it-works`) |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | `handoff` (idea); `spec`, `tickets` (structure from `to-spec`, `to-tickets`, `wayfinder`); `blast-radius` (from `diagnosing-bugs`) |
-| [obra/superpowers](https://github.com/obra/superpowers) | MIT | `spec` (self-check from `brainstorming`), `tickets` (sizing and coverage from `writing-plans`), `blast-radius` (fail-on-purpose check); planned: TDD, debugging, verification |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security` |
-| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`); `spec`, `tickets` (checks from `spec` and `plan-eng-review`); `blast-radius` (checks from `review`); `qa` (from `qa`, `qa-only`); `security`, `debugging`, `verification`, `plans`, `worktrees` (checks from `review`, `ship`, `careful`) |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | `tickets` (clean-up-first ordering); `blast-radius` (idea and proof ladder); `qa` (from `prove-it-works`); `lessons` (from `reflect`, encode-lessons-in-structure), `debugging`, `verification` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | `handoff` (idea); `spec`, `tickets` (structure from `to-spec`, `to-tickets`, `wayfinder`); `blast-radius` (from `diagnosing-bugs`); `tdd`, `debugging` (from `diagnosing-bugs`), `plans` |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | `spec` (self-check from `brainstorming`), `tickets` (sizing and coverage from `writing-plans`), `blast-radius` (fail-on-purpose check); planned: TDD, debugging, verification; `tdd`, `debugging`, `verification`, `plans`, `worktrees` (merged from its versions of each) |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security`; `security` (pattern: independent verification, ledger, incremental re-audit) |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop; `lessons` (idea) |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | planned: routing tests |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | planned: marketing skills |
-| [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | MIT | planned: marketing skills |
-| [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills), [linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | planned: marketing skills |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
+| [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
+| [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills), [linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | none stated | ideas only, no text used |
 
 Each MIT licence asks that its copyright notice travel with substantial portions of the software. The notices above are kept here for that reason.
