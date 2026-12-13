@@ -1,0 +1,27 @@
+{
+  "should": [
+    "/handoff",
+    "My context is nearly full, write a note so a fresh session can carry on",
+    "Save where we are so I can continue this work tomorrow in a new chat",
+    "/handoff for the session that will write the tests",
+    "Write a handoff note covering what's done, decisions made and the next step"
+  ],
+  "should_not": [
+    {
+      "prompt": "Record a lesson from today's bug in docs/lessons",
+      "belongs_to": "lessons"
+    },
+    {
+      "prompt": "Write a plan with small steps for the migration",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Turn our design decisions into a spec",
+      "belongs_to": "spec"
+    },
+    {
+      "prompt": "Make a short step by step plan for tomorrow's work",
+      "belongs_to": "plans"
+    }
+  ]
+}

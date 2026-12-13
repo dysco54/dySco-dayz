@@ -1,0 +1,27 @@
+{
+  "should": [
+    "What should we post on social media for the next month?",
+    "Build me a three-week content calendar for the cafe",
+    "Plan a month of posts based on questions our customers actually ask",
+    "I keep running out of ideas, plan the next four weeks of content with no repeats",
+    "Make a posting schedule with topics for the next two weeks"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write the captions for the post about our spring menu on Instagram and Facebook",
+      "belongs_to": "post-pack"
+    },
+    {
+      "prompt": "Script a 30 second reel showing how we make the coffee",
+      "belongs_to": "reel-script"
+    },
+    {
+      "prompt": "Write the brand voice guide before we plan anything",
+      "belongs_to": "brand-brief"
+    },
+    {
+      "prompt": "Review my newsletter draft for clarity and weak calls to action",
+      "belongs_to": "copy-check"
+    }
+  ]
+}

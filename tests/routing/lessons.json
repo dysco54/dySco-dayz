@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Record what we learned from that outage so we don't repeat it",
+    "That surprised us. Write it down as a lesson for the project",
+    "Review the lessons file before we plan the next build",
+    "Prune the old lessons in docs/lessons, some are out of date",
+    "A review just found a real problem, capture the lesson from it"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write a handoff note for tomorrow's session",
+      "belongs_to": "handoff"
+    },
+    {
+      "prompt": "Find the root cause of this crash",
+      "belongs_to": "debugging"
+    },
+    {
+      "prompt": "Write a step by step plan for the migration",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Audit the login code for vulnerabilities",
+      "belongs_to": "security"
+    }
+  ]
+}

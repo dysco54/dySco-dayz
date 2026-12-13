@@ -1,0 +1,27 @@
+{
+  "should": [
+    "/dayz add a rate limit to the signup form",
+    "/dayz fix the broken export button and tell me which skills you use",
+    "Use dayz to route this task: build a booking feature with email reminders",
+    "/dayz stats",
+    "Show me how many times each dayz skill ran in the last 30 days"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write the failing test first for the new discount function",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Save a handoff note so the next session can pick this up",
+      "belongs_to": "handoff"
+    },
+    {
+      "prompt": "Break this spec into small tickets with blocked-by links",
+      "belongs_to": "tickets"
+    },
+    {
+      "prompt": "Set up the guard that blocks destructive shell commands",
+      "belongs_to": "guard"
+    }
+  ]
+}

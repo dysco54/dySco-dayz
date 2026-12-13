@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Check this Instagram caption before I post it",
+    "Can you review my homepage copy and tell me what sounds like AI wrote it?",
+    "Sanity-check this email for unsupported claims and a weak call to action",
+    "Tighten this ad text line by line, but don't rewrite it all",
+    "Does this About page copy match our brand brief? Point out the weak lines."
+  ],
+  "should_not": [
+    {
+      "prompt": "Write me three new Facebook posts about the open day",
+      "belongs_to": "post-pack"
+    },
+    {
+      "prompt": "Rework the whole website so it sounds different from competitors",
+      "belongs_to": "positioning"
+    },
+    {
+      "prompt": "Check my site's titles, meta descriptions and image alt text",
+      "belongs_to": "site-seo-check"
+    },
+    {
+      "prompt": "Write a short video script announcing the new service",
+      "belongs_to": "reel-script"
+    }
+  ]
+}

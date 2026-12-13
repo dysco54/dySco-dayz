@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Help me position my landscaping business against the big franchises",
+    "Write a positioning statement for our new booking app",
+    "Our pitch sounds like everyone else's. What's actually different about us?",
+    "Who is my business best for and what category are we in?",
+    "I'm rewriting my homepage hero. How should we differentiate?"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write the full brand voice guide with words to avoid",
+      "belongs_to": "brand-brief"
+    },
+    {
+      "prompt": "Draft four Instagram posts announcing the launch",
+      "belongs_to": "post-pack"
+    },
+    {
+      "prompt": "Check this headline for unsupported claims",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Plan a month of content about the launch",
+      "belongs_to": "content-plan"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Write a brand brief for my plumbing business from our website",
+    "I need a voice guide: words we use, words we avoid, and who we talk to",
+    "Before we do any marketing, help me pin down what we say about us",
+    "Make a one-page brand brief for a small bakery and ask me what you need",
+    "Create a brand voice document for my consulting business"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write a one-line positioning statement saying how we differ from competitors",
+      "belongs_to": "positioning"
+    },
+    {
+      "prompt": "Plan four weeks of Instagram content for the bakery",
+      "belongs_to": "content-plan"
+    },
+    {
+      "prompt": "Check this caption for unsupported claims and AI-sounding phrases",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Turn this blog post into Instagram and LinkedIn posts",
+      "belongs_to": "post-pack"
+    }
+  ]
+}

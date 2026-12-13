@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Add a discount calculation function, tests first",
+    "The cause of this bug is already known. Write the regression test first, then the fix",
+    "Build the new validation rule using test-driven development",
+    "Write a failing test, then the smallest code to pass it",
+    "Implement the CSV export, test first, and refactor after it's green"
+  ],
+  "should_not": [
+    {
+      "prompt": "Find the root cause of this intermittent crash",
+      "belongs_to": "debugging"
+    },
+    {
+      "prompt": "Run everything and confirm it's all passing before I say done",
+      "belongs_to": "verification"
+    },
+    {
+      "prompt": "Write a plan for the multi-step migration",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Browser-test the new form at phone width",
+      "belongs_to": "qa"
+    }
+  ]
+}

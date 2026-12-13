@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dySco-dayz safety check. Scans skills/ and hooks/ for anything a public skill must not carry.
+"""dySco-dayz safety check. Scans skills/, hooks/ and scripts/ for anything a public skill must not carry.
 
 Usage: python scripts/safety_check.py [repo_root]
 Exit 0 when clean, 1 with one line per finding. Standard library only.
@@ -97,11 +97,13 @@ def scan_file(path, root, exempt_log):
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
     failures, exempt = 0, []
-    for folder in ("skills", "hooks"):
+    for folder in ("skills", "hooks", "scripts"):
         base = root / folder
         if not base.is_dir():
             continue
         for path in sorted(p for p in base.rglob("*") if p.is_file()):
+            if path.resolve() == Path(__file__).resolve():
+                continue  # the checker holds the patterns it looks for; it cannot scan itself
             if "__pycache__" in path.parts:
                 continue
             for finding in scan_file(path, root, exempt):

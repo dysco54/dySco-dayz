@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Turn this blog post into Instagram, Facebook and LinkedIn posts",
+    "Write social posts announcing our new opening hours",
+    "I need captions for each platform about the spring sale, with alt text",
+    "Repurpose this article across social media",
+    "Draft a post pack for the open day"
+  ],
+  "should_not": [
+    {
+      "prompt": "Script a 20 second reel about the open day",
+      "belongs_to": "reel-script"
+    },
+    {
+      "prompt": "Plan what to post every week this month",
+      "belongs_to": "content-plan"
+    },
+    {
+      "prompt": "Tighten and fact-check this caption I already wrote",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Write our brand voice before we post anything",
+      "belongs_to": "brand-brief"
+    }
+  ]
+}

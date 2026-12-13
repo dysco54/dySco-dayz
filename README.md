@@ -14,6 +14,7 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 
 | Skill | What it does |
 |---|---|
+| [dayz](skills/dayz/SKILL.md) | The front door: `/dayz <task>` picks the skills a task needs, in order, and says why; `/dayz stats` shows local usage counts |
 | [guard](skills/guard/SKILL.md) | Asks before destructive shell commands, blocks catastrophic ones |
 | [handoff](skills/handoff/SKILL.md) | Saves a handoff note so a fresh session can carry on the work (you run it with `/handoff`) |
 | [spec](skills/spec/SKILL.md) | Turns a settled design into a short spec with pass/fail checks |
@@ -56,6 +57,17 @@ python -m unittest discover -s tests
 ```
 
 Both need only Python 3.
+
+## Routing checks
+
+Every skill has `tests/routing/<skill>.json`: prompts that should trigger it and near-miss prompts that belong to another skill.
+
+- **CI shape test** (`tests/test_routing_shape.py`): every skill has a routing file, enough prompts, real `belongs_to` names, no prompt claimed by two skills, and each description shares a keyword with its prompts. No model is called.
+- **Local model check** (`python scripts/route_check.py`, never in CI): asks your own `claude` CLI which one skill fits each prompt and prints precision and recall per skill. It sends the prompts and the skill descriptions to the model your CLI uses, and costs tokens, so it asks first. `--sample` runs at most 2 "should" and 1 "should_not" prompt per skill; `--skill NAME` runs one skill.
+
+## Usage log (off by default)
+
+Nothing is logged unless you set the environment variable `DAYZ_USAGE_LOG=1`. When it is on, a hook (`scripts/usage_log.py`, after each Skill call) appends one line to `~/.claude/dayz-usage.jsonl` with the date and the skill name. No prompts, paths or content, and it never leaves your machine. When the variable is unset the script exits at once and writes nothing. `/dayz stats` (or `python scripts/usage_stats.py`) prints counts per skill for the last 30 days. To stop, unset the variable; to erase, delete the file.
 
 ## Credits
 

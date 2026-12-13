@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Click through the signup flow at phone and desktop width and report bugs",
+    "QA the pages this PR changes before I merge",
+    "Test the new contact form in the browser, including a double submit",
+    "Can you test the site on a phone-sized screen and look for broken buttons?",
+    "Go through the checkout on the local copy and check the console for errors"
+  ],
+  "should_not": [
+    {
+      "prompt": "Check what else this shared component change could break",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Find the root cause of this form crashing",
+      "belongs_to": "debugging"
+    },
+    {
+      "prompt": "Audit the login flow for security problems",
+      "belongs_to": "security"
+    },
+    {
+      "prompt": "Check the on-page SEO of the live website",
+      "belongs_to": "site-seo-check"
+    }
+  ]
+}

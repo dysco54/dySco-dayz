@@ -1,0 +1,27 @@
+{
+  "should": [
+    "The export button crashes with a null error and I don't know why",
+    "A test that passed yesterday is failing now, help me find the root cause",
+    "My fix didn't work and the same bug is still happening",
+    "The page is suddenly really slow after the last deploy, work out why",
+    "The app returns the wrong total for orders with two discounts. Debug it."
+  ],
+  "should_not": [
+    {
+      "prompt": "Write a failing test first, then implement the new coupon feature",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Check what else could break if I change this shared function",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Record a lesson about the outage we just had so we don't repeat it",
+      "belongs_to": "lessons"
+    },
+    {
+      "prompt": "Run the whole suite and tell me it passes before I commit",
+      "belongs_to": "verification"
+    }
+  ]
+}

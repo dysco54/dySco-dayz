@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Do a security audit of this codebase before release",
+    "This PR changes the login and password reset code. Review it for vulnerabilities.",
+    "Check for SQL injection and exposed secrets in the upload handler",
+    "Run a security review of the permissions code and keep a findings ledger",
+    "Re-audit only what changed since the last security audit"
+  ],
+  "should_not": [
+    {
+      "prompt": "What else could break if I change the auth middleware",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Stop dangerous shell commands like rm -rf from running",
+      "belongs_to": "guard"
+    },
+    {
+      "prompt": "Test the login page in a browser at phone width",
+      "belongs_to": "qa"
+    },
+    {
+      "prompt": "The login throws an error when the password has a symbol, find why",
+      "belongs_to": "debugging"
+    }
+  ]
+}

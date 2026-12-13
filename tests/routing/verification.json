@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Check everything passes before I say this is done",
+    "Run the real checks and tell me exactly what ran",
+    "Before I commit and open the PR, verify it works",
+    "The subagent says it fixed the bug. Check it yourself.",
+    "Is it actually fixed? Don't say should work, run it."
+  ],
+  "should_not": [
+    {
+      "prompt": "Write the failing test for this new feature first",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Work out why the test is failing",
+      "belongs_to": "debugging"
+    },
+    {
+      "prompt": "Find what else this change could break",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Click through the pages in a browser to find bugs",
+      "belongs_to": "qa"
+    }
+  ]
+}

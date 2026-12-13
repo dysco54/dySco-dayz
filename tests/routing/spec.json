@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Write up the design we just agreed as a spec",
+    "Turn this grilling session into a PRD I can save in docs/specs",
+    "We settled the decisions for the reporting feature, can you write the design doc?",
+    "This build is bigger than one PR. Write the spec first.",
+    "Make a spec from our conversation, with done-when checks"
+  ],
+  "should_not": [
+    {
+      "prompt": "Cut the spec into small tickets",
+      "belongs_to": "tickets"
+    },
+    {
+      "prompt": "Write a step by step plan to implement it",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Make a plan with small steps to build it",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Write the failing test for the first requirement",
+      "belongs_to": "tdd"
+    }
+  ]
+}

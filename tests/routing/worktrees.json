@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Start this change in its own git worktree",
+    "I want to run two agents in parallel on different branches without clashing",
+    "Try this risky refactor in an isolated worktree",
+    "Clean up my old worktrees safely",
+    "Create a worktree from the up-to-date main branch for this fix"
+  ],
+  "should_not": [
+    {
+      "prompt": "Stop me running force-push and recursive deletes by accident",
+      "belongs_to": "guard"
+    },
+    {
+      "prompt": "Write a handoff for the next session working in this branch",
+      "belongs_to": "handoff"
+    },
+    {
+      "prompt": "Plan the refactor in small steps",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Check what this refactor could break elsewhere",
+      "belongs_to": "blast-radius"
+    }
+  ]
+}

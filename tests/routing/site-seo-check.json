@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Check the SEO of my website and tell me what to fix first",
+    "Why are my pages not showing up in Google?",
+    "Audit my site's meta descriptions, headings and image alt text",
+    "Is my sitemap and robots.txt set up correctly?",
+    "Do a local SEO check on the cafe website"
+  ],
+  "should_not": [
+    {
+      "prompt": "Review the wording of my homepage copy",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Click through the website on a phone and report bugs",
+      "belongs_to": "qa"
+    },
+    {
+      "prompt": "Plan a month of blog and social topics",
+      "belongs_to": "content-plan"
+    },
+    {
+      "prompt": "Write a positioning statement for the homepage",
+      "belongs_to": "positioning"
+    }
+  ]
+}

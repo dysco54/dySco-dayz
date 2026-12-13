@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Write an implementation plan for adding multi-user support, in small steps",
+    "Here's the spec, now carry it out step by step with a check per step",
+    "Plan this refactor of the payment module before touching code",
+    "Execute the plan we wrote, and stop to re-plan if something surprising turns up",
+    "This is a five-step build. Lay out the steps and work through them."
+  ],
+  "should_not": [
+    {
+      "prompt": "Break this spec into tickets that each fit in one session",
+      "belongs_to": "tickets"
+    },
+    {
+      "prompt": "Turn our settled design into a spec document",
+      "belongs_to": "spec"
+    },
+    {
+      "prompt": "Write the failing test for the first step",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Record what we learned from the last build",
+      "belongs_to": "lessons"
+    }
+  ]
+}

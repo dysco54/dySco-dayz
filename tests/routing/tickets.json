@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Break this spec into tickets",
+    "Cut the reporting spec into small tasks that each fit in one session",
+    "Turn the design doc into issues with blocked-by links",
+    "I have a spec in docs/specs. Split the work into pass/fail tickets.",
+    "Make a ticket list for building this feature end to end"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write the spec first from our conversation",
+      "belongs_to": "spec"
+    },
+    {
+      "prompt": "Write a step-by-step plan for doing the work",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "Do the first ticket test first",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Save a note for the next session",
+      "belongs_to": "handoff"
+    }
+  ]
+}

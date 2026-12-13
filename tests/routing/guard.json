@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Install the guard so destructive commands ask me first",
+    "Why was my rm -rf command blocked?",
+    "Explain what the command guard blocks and what it only asks about",
+    "The guard stopped my git push --force, how does it decide?",
+    "Set up protection against accidentally wiping my home folder"
+  ],
+  "should_not": [
+    {
+      "prompt": "Create a separate worktree so I can try a risky experiment",
+      "belongs_to": "worktrees"
+    },
+    {
+      "prompt": "Audit this code for hardcoded secrets and injection bugs",
+      "belongs_to": "security"
+    },
+    {
+      "prompt": "Find what a database drop in this migration could break elsewhere",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Save a note for the next session about where we stopped",
+      "belongs_to": "handoff"
+    }
+  ]
+}

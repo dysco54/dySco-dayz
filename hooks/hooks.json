@@ -1,5 +1,5 @@
 {
-  "description": "dySco-dayz guard: asks before destructive shell commands, blocks catastrophic ones",
+  "description": "dySco-dayz guard (asks before destructive shell commands, blocks catastrophic ones) and an optional usage log that is off unless DAYZ_USAGE_LOG=1",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,6 +8,18 @@
           {
             "type": "command",
             "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/guard/guard.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 \"$0\" 2>/dev/null || python \"$0\" 2>/dev/null; exit 0' \"${CLAUDE_PLUGIN_ROOT}/scripts/usage_log.py\"",
             "timeout": 10
           }
         ]

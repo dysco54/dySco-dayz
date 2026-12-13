@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Write a reel script about how we fix a leaking tap",
+    "I need a 30 second video idea for Instagram showing our bakery",
+    "Script a YouTube Short with a strong hook for our new service",
+    "Give me a shot list, on-screen text and caption for a short vertical video",
+    "Make a TikTok-style video script about three mistakes customers make"
+  ],
+  "should_not": [
+    {
+      "prompt": "Write three static Instagram posts for the sale",
+      "belongs_to": "post-pack"
+    },
+    {
+      "prompt": "Plan the next month of content including some videos",
+      "belongs_to": "content-plan"
+    },
+    {
+      "prompt": "Review my existing video caption for weak lines",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Help me work out how to position us against competitors",
+      "belongs_to": "positioning"
+    }
+  ]
+}

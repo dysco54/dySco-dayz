@@ -10,10 +10,12 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | `spec` (self-check from `brainstorming`), `tickets` (sizing and coverage from `writing-plans`), `blast-radius` (fail-on-purpose check); planned: TDD, debugging, verification; `tdd`, `debugging`, `verification`, `plans`, `worktrees` (merged from its versions of each) |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security`; `security` (pattern: independent verification, ledger, incremental re-audit) |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop; `lessons` (idea) |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | planned: routing tests |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | routing tests (idea only, not cloned) |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills), [linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | none stated | ideas only, no text used |
+
+`dayz` draws on the plan stages of all the sources above.
 
 Each MIT licence asks that its copyright notice travel with substantial portions of the software. The notices above are kept here for that reason.

@@ -1,0 +1,27 @@
+{
+  "should": [
+    "What could this break if I change the shared date helper everyone imports?",
+    "Before I merge this database schema change, what is the blast radius?",
+    "I'm renaming a column used by three services. Check what else depends on it before I ship.",
+    "This PR touches the permissions middleware. What breaks beyond the diff?",
+    "I'm about to delete the old config loader. Prove nothing else still uses it."
+  ],
+  "should_not": [
+    {
+      "prompt": "Scan this PR for security holes like injection and leaked secrets",
+      "belongs_to": "security"
+    },
+    {
+      "prompt": "Click through the checkout pages at phone width and tell me what is broken",
+      "belongs_to": "qa"
+    },
+    {
+      "prompt": "Run the tests and confirm everything passes before I say it's done",
+      "belongs_to": "verification"
+    },
+    {
+      "prompt": "The login page throws a 500 error after my change, find out why",
+      "belongs_to": "debugging"
+    }
+  ]
+}
