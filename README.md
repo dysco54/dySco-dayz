@@ -19,6 +19,7 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 | [spec](skills/spec/SKILL.md) | Turns a settled design into a short spec with pass/fail checks |
 | [tickets](skills/tickets/SKILL.md) | Cuts a spec into one-session tickets with blocked-by links |
 | [blast-radius](skills/blast-radius/SKILL.md) | Finds what a change breaks beyond its diff and proves it by running the code |
+| [qa](skills/qa/SKILL.md) | Clicks through what a change touches at phone and desktop width and reports bugs with proof |
 
 More are on the way. Results are only stated here once measured.
 

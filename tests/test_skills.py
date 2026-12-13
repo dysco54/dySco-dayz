@@ -92,6 +92,18 @@ class SkillShape(unittest.TestCase):
             with self.subTest(rule=must):
                 self.assertIn(must, text)
 
+    def test_qa_covers_the_agreed_rules(self):
+        path = SKILLS / "qa" / "SKILL.md"
+        self.assertTrue(path.exists(), "qa skill is missing")
+        fields, text = front_matter(path)
+        self.assertNotEqual(fields.get("disable-model-invocation"), "true")
+        text = text.lower()
+        for must in ("390", "1280", "console", "double", "back button", "slow network",
+                     "live data", "test mode", "failing test", "pr description",
+                     "blast-radius", "screenshot"):
+            with self.subTest(rule=must):
+                self.assertIn(must, text)
+
 
 if __name__ == "__main__":
     unittest.main()
