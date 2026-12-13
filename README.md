@@ -29,6 +29,7 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 | [security](skills/security/SKILL.md) | Security audit with an independent check of each finding and a ledger for re-audits |
 | [lessons](skills/lessons/SKILL.md) | Records project lessons in docs/lessons/ so the next plan reads them |
 | [brand-brief](skills/brand-brief/SKILL.md) | One-page brand brief from the business's own site and the owner's answers |
+| [page-copy](skills/page-copy/SKILL.md) | Writes website page copy from the brand brief, with no invented claims |
 | [positioning](skills/positioning/SKILL.md) | Who it's for, what's different and a one-line positioning statement, from facts only |
 | [copy-check](skills/copy-check/SKILL.md) | Line-by-line fixes for unclear, unsupported or AI-sounding marketing copy |
 | [reel-script](skills/reel-script/SKILL.md) | Short vertical video scripts with hook, shots, on-screen text and caption, as a draft |

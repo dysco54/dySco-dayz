@@ -1,0 +1,23 @@
+{
+  "should": [
+    "Write the copy for our new home page from the brand brief",
+    "Rewrite the services page so it's clear what we do and how to book",
+    "Draft a landing page for our winter special",
+    "We need words for the About page, nothing made up",
+    "Write a headline and the page text for our gutter cleaning service"
+  ],
+  "should_not": [
+    {
+      "prompt": "Check this homepage copy line by line for weak claims",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Write three Instagram and LinkedIn posts about the new service",
+      "belongs_to": "post-pack"
+    },
+    {
+      "prompt": "Audit the site's page titles and meta descriptions for Google",
+      "belongs_to": "site-seo-check"
+    }
+  ]
+}
