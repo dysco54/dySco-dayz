@@ -18,6 +18,7 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 | [handoff](skills/handoff/SKILL.md) | Saves a handoff note so a fresh session can carry on the work (you run it with `/handoff`) |
 | [spec](skills/spec/SKILL.md) | Turns a settled design into a short spec with pass/fail checks |
 | [tickets](skills/tickets/SKILL.md) | Cuts a spec into one-session tickets with blocked-by links |
+| [blast-radius](skills/blast-radius/SKILL.md) | Finds what a change breaks beyond its diff and proves it by running the code |
 
 More are on the way. Results are only stated here once measured.
 

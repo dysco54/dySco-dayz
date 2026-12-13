@@ -4,10 +4,10 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 
 | Source | Licence | Used in |
 |---|---|---|
-| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`); `spec`, `tickets` (checks from `spec` and `plan-eng-review`) |
-| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | `tickets` (clean-up-first ordering); planned: `blast-radius` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | `handoff` (idea); `spec`, `tickets` (structure from `to-spec`, `to-tickets`, `wayfinder`) |
-| [obra/superpowers](https://github.com/obra/superpowers) | MIT | `spec` (self-check from `brainstorming`), `tickets` (sizing and coverage from `writing-plans`); planned: TDD, debugging, verification |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`); `spec`, `tickets` (checks from `spec` and `plan-eng-review`); `blast-radius` (checks from `review`) |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | `tickets` (clean-up-first ordering); `blast-radius` (idea and proof ladder) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | `handoff` (idea); `spec`, `tickets` (structure from `to-spec`, `to-tickets`, `wayfinder`); `blast-radius` (from `diagnosing-bugs`) |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | `spec` (self-check from `brainstorming`), `tickets` (sizing and coverage from `writing-plans`), `blast-radius` (fail-on-purpose check); planned: TDD, debugging, verification |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security` |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | planned: routing tests |

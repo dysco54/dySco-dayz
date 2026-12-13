@@ -80,6 +80,18 @@ class SkillShape(unittest.TestCase):
             with self.subTest(rule=must):
                 self.assertIn(must, text)
 
+    def test_blast_radius_covers_the_agreed_rules(self):
+        path = SKILLS / "blast-radius" / "SKILL.md"
+        self.assertTrue(path.exists(), "blast-radius skill is missing")
+        fields, text = front_matter(path)
+        self.assertNotEqual(fields.get("disable-model-invocation"), "true")
+        text = text.lower()
+        for must in ("one fact", "unproven", "ran it", "file:line", "cleared",
+                     "pr description", "codex:adversarial-review", "temp",
+                     "never changes", "schema", "humanizer"):
+            with self.subTest(rule=must):
+                self.assertIn(must, text)
+
 
 if __name__ == "__main__":
     unittest.main()
