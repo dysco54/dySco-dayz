@@ -157,8 +157,9 @@ def is_scratch(path, in_temp=False):
         return False
     if is_temp(p) and not TEMP_ROOT.fullmatch(p.rstrip("/")):
         return True
+    parts = [x for x in p.split("/") if x not in ("", ".")]
     if is_absolute(p):
-        return False
+        return any(x in SCRATCH_NAMES for x in parts[1:])
     if in_temp:
         return True
     parts = [x for x in p.split("/") if x not in ("", ".")]

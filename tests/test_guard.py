@@ -130,12 +130,23 @@ POWERSHELL = [
     ("pwsh -c \"Remove-Item -Recurse -Force C:\\\"", DENY),
     ("cmd /c echo \"rd /s /q C:\\proj\"", ALLOW),
     ("cmd /c \"rd /s /q C:\\proj\"", ASK),
+    ("Remove-Item -Recurse -Force C:\\Users\\me\\Documents", ASK),
+    ("Remove-Item -Force C:\\Users\\me\\Documents", ASK),
+    ("Remove-Item -Force C:\\", DENY),
+]
+
+# Throwaway folders at an absolute path (Codex review, PR #2)
+ABSOLUTE_SCRATCH = [
+    ("rm -rf /srv/app/node_modules", ALLOW),
+    ("rm -rf C:/proj/dist", ALLOW),
+    ("rm -rf /srv/app/node_modules/../../etc", ASK),
+    ("rm -rf /srv/app", ASK),
 ]
 
 
 class GuardDecisions(unittest.TestCase):
     def test_cases(self):
-        for command, expected in CASES + TRICKY + SCRATCH_CD + HEREDOCS + POWERSHELL:
+        for command, expected in CASES + TRICKY + SCRATCH_CD + HEREDOCS + POWERSHELL + ABSOLUTE_SCRATCH:
             with self.subTest(command=command):
                 decision, _ = run_guard(command)
                 self.assertEqual(decision, expected)

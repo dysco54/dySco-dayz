@@ -6,7 +6,7 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 |---|---|---|
 | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`) |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | planned: `blast-radius` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | planned: `handoff`, `spec`, `tickets` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | `handoff` (idea); planned: `spec`, `tickets` |
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | planned: TDD, debugging, verification |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security` |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop |

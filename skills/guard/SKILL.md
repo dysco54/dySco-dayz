@@ -19,7 +19,7 @@ Credit: the idea and the pattern list come from gstack's `/careful` (MIT, Garry 
 
 It checks each part of a chained command (`&&`, `;`, `|`), looks inside `bash -c`, `cmd /c` and `pwsh -Command`, and sees through `sudo`, `env` and `xargs`.
 
-A recursive delete is allowed without asking when every target is throwaway: `node_modules`, `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those. A path with `..` is never throwaway.
+A recursive delete is allowed without asking when every target is throwaway: `node_modules` (at any path), `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those. A path with `..` is never throwaway.
 
 Text that is only written to a file (`cat > script.sh <<EOF`) is not checked; text fed to a shell (`bash <<EOF`) is.
 
@@ -52,4 +52,4 @@ Needs Python 3 (standard library only) and `sh` (Git Bash on Windows).
 
 ## Measured
 
-13/12/2026: 15,374 unique Bash commands replayed from one developer's real Claude Code sessions. Guard asked on 109 (0.7%) and blocked none. A sample of 40 of the 47 recursive-delete asks was reviewed by hand: all were real deletes whose folder could not be shown to be throwaway. How many dangerous commands it misses has not been measured beyond the 84 decision tests in `tests/test_guard.py`, which all pass.
+13/12/2026: 15,374 unique Bash commands replayed from one developer's real Claude Code sessions. Guard asked on 109 (0.7%) and blocked none. A sample of 40 of the 47 recursive-delete asks was reviewed by hand: all were real deletes whose folder could not be shown to be throwaway. How many dangerous commands it misses has not been measured beyond the 91 decision tests in `tests/test_guard.py`, which all pass.
