@@ -76,6 +76,31 @@ CASES = [
 TRICKY = [
     ("rm -rf /tmp/../etc", ASK),
     ("rm -rf node_modules ../other", ASK),
+    ("cd /tmp/work && rm -rf ../../etc", ASK),
+    ("cd /tmp/work && rm -rf /var/data", ASK),
+    ("cd /srv/app && rm -rf pack", ASK),
+]
+
+# Relative deletes inside a temp folder the same command moved into
+SCRATCH_CD = [
+    ("cd /tmp/work && rm -rf pack", ALLOW),
+    ('cd "$CLAUDE_JOB_DIR/tmp" && rm -rf pack6 audit_out', ALLOW),
+    ("cd $TMPDIR/x; rm -rf out2", ALLOW),
+    ("cd C:/Users/me/.claude/jobs/ab12/tmp && rm -rf shots", ALLOW),
+    ("rm -rf $CLAUDE_JOB_DIR/tmp/pack", ALLOW),
+    ("rm -rf /tmp/x/pack", ALLOW),
+    ("cd /tmp/w && rm -rf _neg 2>/dev/null; mkdir _neg", ALLOW),
+    ("D=/tmp/five; rm -rf $D; mkdir -p $D", ALLOW),
+    ('OUT="$CLAUDE_JOB_DIR/tmp/o" && rm -rf "$OUT"', ALLOW),
+]
+
+# Heredocs: text written to a file is not run; text fed to a shell is
+HEREDOCS = [
+    ("cat > fix.sh <<'EOF'\nrm -rf /srv/app\nEOF\necho saved", ALLOW),
+    ("python - <<'EOF'\nprint('rm -rf /')\nEOF", ALLOW),
+    ("bash <<'EOF'\nrm -rf /srv/app\nEOF", ASK),
+    ("cat > a.txt <<EOF\nhello\nEOF\nrm -rf /srv/app", ASK),
+    ("D=/srv/app; rm -rf $D", ASK),
 ]
 
 
@@ -93,9 +118,24 @@ def run_guard(command, tool="Bash"):
     return out["permissionDecision"], out.get("permissionDecisionReason", "")
 
 
+# PowerShell: aliases, and -Command payloads keep their original quoting (Codex review, PR #1)
+POWERSHELL = [
+    ("rm -Recurse C:\\Users\\me\\Documents", ASK),
+    ("rm -Force C:\\Users\\me\\x", ASK),
+    ("ri -r C:\\data", ASK),
+    ("rm -Recurse C:\\Users", DENY),
+    ("powershell -Command \"Remove-Item -Recurse 'C:\\Users\\me\\Documents'\"", ASK),
+    ("pwsh -Command Write-Output 'x; Remove-Item -Recurse C:\\data'", ALLOW),
+    ("pwsh -Command \"Write-Output 'a'; Remove-Item -Recurse C:\\data\"", ASK),
+    ("pwsh -c \"Remove-Item -Recurse -Force C:\\\"", DENY),
+    ("cmd /c echo \"rd /s /q C:\\proj\"", ALLOW),
+    ("cmd /c \"rd /s /q C:\\proj\"", ASK),
+]
+
+
 class GuardDecisions(unittest.TestCase):
     def test_cases(self):
-        for command, expected in CASES + TRICKY:
+        for command, expected in CASES + TRICKY + SCRATCH_CD + HEREDOCS + POWERSHELL:
             with self.subTest(command=command):
                 decision, _ = run_guard(command)
                 self.assertEqual(decision, expected)
@@ -116,6 +156,14 @@ class GuardDecisions(unittest.TestCase):
                               capture_output=True, text=True, timeout=10)
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(proc.stdout.strip(), "")
+
+    def test_launcher_runs_guard(self):
+        launcher = GUARD.parent / "guard.sh"
+        payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "rm -rf /"}})
+        proc = subprocess.run(["sh", str(launcher)], input=payload, capture_output=True,
+                              text=True, timeout=20)
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(json.loads(proc.stdout)["hookSpecificOutput"]["permissionDecision"], DENY)
 
     def test_bad_input_never_blocks(self):
         proc = subprocess.run([sys.executable, str(GUARD)], input="not json",

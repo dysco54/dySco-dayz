@@ -1,0 +1,14 @@
+{
+  "name": "dysco-dayz",
+  "owner": {
+    "name": "dysco54"
+  },
+  "plugins": [
+    {
+      "name": "dysco-dayz",
+      "source": "./",
+      "description": "A skill stack built from proven public skill packs, rewritten, with no tracking. Every skill works on its own."
+    }
+  ],
+  "description": "dySco-dayz: standalone, tracking-free agent skills"
+}

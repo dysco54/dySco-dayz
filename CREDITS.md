@@ -1,0 +1,19 @@
+# Credits
+
+dySco-dayz takes ideas from these projects. Code and text here are rewritten, not copied; where a skill draws on a source, its SKILL.md says so.
+
+| Source | Licence | Used in |
+|---|---|---|
+| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT, Copyright (c) 2026 Garry Tan | `guard` (idea and pattern list from `/careful`) |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack), mirror of Cursor's pstack by Poteto | MIT, Copyright (c) 2026 Lauren Tan | planned: `blast-radius` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, Copyright (c) 2026 Matt Pocock | planned: `handoff`, `spec`, `tickets` |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | planned: TDD, debugging, verification |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | planned: `security` |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | planned: lessons loop |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | planned: routing tests |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | planned: marketing skills |
+| [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | MIT | planned: marketing skills |
+| [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills), [linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | planned: marketing skills |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | none stated | ideas only, no text used |
+
+Each MIT licence asks that its copyright notice travel with substantial portions of the software. The notices above are kept here for that reason.
