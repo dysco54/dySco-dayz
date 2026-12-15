@@ -1,6 +1,6 @@
 ---
 name: page-citability-check
-description: Read-only check of whether one web page is written so AI answers (ChatGPT, Claude, Perplexity, Google AI Overviews) can quote it: direct answers, question headings, specific facts, author and date - with rewrites drafted for approval. Use when asked whether a page can be cited or quoted by AI search, or to make a page easier for AI assistants to quote. For crawler access, robots.txt and sitemaps use site-seo-check.
+description: Read-only check of whether one web page is written so AI answers (ChatGPT, Claude, Perplexity, Google AI Overviews) can quote it: direct answers, question headings, specific facts, author and date, with rewrites drafted for approval. Use when asked whether a page can be cited or quoted by AI search, or to make a page easier for AI assistants to quote. For crawler access, robots.txt and sitemaps use site-seo-check.
 ---
 
 # page-citability-check
