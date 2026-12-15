@@ -17,6 +17,8 @@ Read the task and, if needed, the repo. Pick one:
 - **Marketing:** posts, copy, reels, SEO, positioning. Use the marketing route below.
 - **Broken:** something is failing right now. Start at `debugging`.
 
+In Codex, the user calls this skill as `$dysco-dayz:dayz <task>` and the others as `$dysco-dayz:<name>`; run each step's skill by reading its SKILL.md.
+
 If you cannot tell, say what you assume in one line and go. Ask only when a wrong guess would cost real work.
 
 ## Step 2: the plan (build work)
@@ -63,6 +65,7 @@ Prints how many times each skill ran in the last 30 days, from a local log. The 
 - It is turned on only when the user sets the environment variable `DAYZ_USAGE_LOG=1`. Until then nothing is written, and `/dayz stats` says so.
 - When on, a hook (`scripts/usage_log.py`, after each Skill call) appends one line to `~/.claude/dayz-usage.jsonl`: the date and the skill name. No prompts, no paths, no content. It never leaves the machine.
 - To show the counts, run `python <plugin folder>/scripts/usage_stats.py`, where the plugin folder is two levels above this skill's base directory (`skills/dayz/../..`), or `${CLAUDE_PLUGIN_ROOT}` if set, and show its output as it is. If the script is not found, say so; do not rebuild the counts by hand.
+- Codex has no Skill tool for the hook to see, so Codex use is never counted. Say the counts are Claude Code only.
 - To switch it off, unset the variable. To erase it, delete the file.
 
 Credit: draws on the plan stages of garrytan/gstack, backnotprop/pstack, mattpocock/skills, obra/superpowers, EveryInc/compound-engineering-plugin and the marketing skill packs listed in CREDITS.md (MIT). See CREDITS.md.

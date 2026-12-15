@@ -1,0 +1,19 @@
+{
+  "description": "dySco-dayz guard for Codex: holds destructive shell commands for the user's OK and blocks catastrophic ones",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/skills/guard/guard.sh\" --codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}\\skills\\guard\\guard.py\" --codex",
+            "timeout": 10,
+            "statusMessage": "dySco-dayz guard"
+          }
+        ]
+      }
+    ]
+  }
+}

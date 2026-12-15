@@ -31,6 +31,10 @@ No network calls, no files written, no logs. It reads the command, prints a deci
 
 It matches text. A command built at runtime, or a delete inside a script file you then run, gets past it. Someone who wants to get round it can. For a hard stop, add deny rules to your Claude Code settings as well, for example `"deny": ["Bash(git push --force *)"]`.
 
+## In Codex
+
+Codex hooks cannot ask, only block. Installed as the plugin, Codex runs `guard.py --codex`, which turns every "ask" into a block whose reason tells the agent to show you the command and let you run it yourself. Blocks stay blocks. Codex runs a plugin hook only after you trust it: run `codex`, type `/hooks`, and trust the dySco-dayz guard. Trust again after each plugin update.
+
 ## Install on its own
 
 Copy this folder to `~/.claude/skills/guard/`, then add the hook to `~/.claude/settings.json`:

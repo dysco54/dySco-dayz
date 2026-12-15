@@ -39,7 +39,7 @@ A mock, fixture or saved output is not step 4. Two agents agreeing is one data p
 4. **Check the diff doesn't weaken its own proof.** Skipped or deleted tests, loosened thresholds, new suppressions, swallowed errors.
 5. **Rate each risk honestly:** how it breaks, `file:line`, how likely, how bad. Data loss, a skipped permission check and uncapped spend are always top. Say whether it is a one-way door (hard to undo) or a two-way door.
 6. **Prove the one fact.** Write a script or test that runs the real code, run it, paste what happened. Then break the fact on purpose (revert the guard, change the value) in a throwaway copy, never in the real checkout: a disposable `git worktree` or a copy in the temp folder. Run it there and confirm it fails. Before reporting, check `git status` and `git diff` in the real checkout show only the change under review plus any proof test. A check that cannot fail proves nothing. If a check fails unexpectedly, suspect the check before the code.
-7. **Big or wide change:** get a second opinion with `/codex:adversarial-review --base origin/main`. Rule on each of its findings.
+7. **Big or wide change:** get a second opinion with `/codex:adversarial-review --base origin/main` (inside Codex itself: `codex review --base origin/main` in a fresh session). Rule on each of its findings.
 
 ## The proof script
 

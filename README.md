@@ -50,6 +50,18 @@ Whole plugin, from inside Claude Code:
 
 One skill: copy its folder from `skills/` into `~/.claude/skills/` and follow its SKILL.md.
 
+### Codex
+
+```
+codex plugin marketplace add dysco54/dySco-dayz
+codex plugin add dysco-dayz@dysco-dayz
+```
+
+All 22 skills load as `dysco-dayz:<name>`; type `$` in Codex to pick one, for example `$dysco-dayz:dayz fix the login bug`. Then run `codex`, type `/hooks` and trust the dySco-dayz guard; Codex runs no plugin hook until you do. Differences from Claude Code:
+
+- The guard blocks instead of asking, because Codex hooks cannot ask. The block tells the agent to show you the command so you can run it yourself.
+- The usage log never fires (Codex has no Skill tool to watch), so `/dayz stats` counts Claude Code use only.
+
 ## Check it yourself
 
 ```
