@@ -1,0 +1,8 @@
+{
+  "name": "dysco-dayz",
+  "version": "0.1.0",
+  "description": "A skill stack built from proven public skill packs, rewritten, with no tracking. Every skill works on its own.",
+  "keywords": ["skills", "safety", "workflow", "marketing"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json"
+}

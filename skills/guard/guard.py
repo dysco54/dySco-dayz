@@ -3,6 +3,8 @@
 
 Reads the hook payload on stdin. Prints nothing to allow, or a JSON decision:
 "ask" (you confirm first) or "deny" (catastrophic, blocked). Standard library only.
+With --codex (Codex has no "ask"), an ask is sent as a deny that tells the agent to
+get the user's OK and let them run the command themselves.
 No network, no files written, no logging. Bad input never blocks.
 
 Idea from gstack's /careful (MIT, Garry Tan); written fresh.
@@ -356,6 +358,10 @@ def main():
         return 0
     if result:
         decision, reason = result
+        if decision == "ask" and "--codex" in sys.argv[1:]:
+            decision = "deny"
+            reason += (". Codex cannot pause to ask, so this is held: show the user the command"
+                       " and why, and let them run it themselves if they agree")
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": decision,

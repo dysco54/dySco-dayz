@@ -14,6 +14,9 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
 | [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills), [linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | planned: marketing skills; `brand-brief`, `positioning`, `copy-check`, `reel-script`, `post-pack`, `content-plan`, `site-seo-check` |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT, Copyright (c) 2026 agricidaniel | `site-seo-check` (AI crawler split, page checks, anti-bot rule), `page-citability-check` (honesty rules) |
+| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | MIT, Copyright (c) 2026 Zubair Trabzada | `site-seo-check` (AI crawler list), `page-citability-check` (citability rubric) |
+| [karpathy/llm-council](https://github.com/karpathy/llm-council), [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council) | none stated | `council`: ideas only, no text used |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | none stated | ideas only, no text used |
 
 `dayz` draws on the plan stages of all the sources above.

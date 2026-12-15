@@ -4,7 +4,7 @@
 here=$(dirname "$0")
 for py in python3 python py; do
   if "$py" -c "" >/dev/null 2>&1; then
-    exec "$py" "$here/guard.py"
+    exec "$py" "$here/guard.py" "$@"
   fi
 done
 exit 0

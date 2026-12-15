@@ -35,7 +35,9 @@ Skills are Markdown. Scripts are short, use only the standard library, and exist
 | [reel-script](skills/reel-script/SKILL.md) | Short vertical video scripts with hook, shots, on-screen text and caption, as a draft |
 | [post-pack](skills/post-pack/SKILL.md) | One topic turned into platform-sized post drafts, never posted |
 | [content-plan](skills/content-plan/SKILL.md) | A few weeks of content from real customer questions, with a topic ledger |
-| [site-seo-check](skills/site-seo-check/SKILL.md) | Read-only on-page SEO check of a site, fixes ranked by impact |
+| [site-seo-check](skills/site-seo-check/SKILL.md) | Read-only on-page SEO check of a site, including AI crawler access, fixes ranked by impact |
+| [page-citability-check](skills/page-citability-check/SKILL.md) | Whether one page is written so AI answers can quote it, with rewrites to approve |
+| [council](skills/council/SKILL.md) | Five advisors, blind peer review and a chairman's verdict on one costly decision |
 
 More are on the way. Results are only stated here once measured.
 
@@ -49,6 +51,18 @@ Whole plugin, from inside Claude Code:
 ```
 
 One skill: copy its folder from `skills/` into `~/.claude/skills/` and follow its SKILL.md.
+
+### Codex
+
+```
+codex plugin marketplace add dysco54/dySco-dayz
+codex plugin add dysco-dayz@dysco-dayz
+```
+
+All 24 skills load as `dysco-dayz:<name>`; type `$` in Codex to pick one, for example `$dysco-dayz:dayz fix the login bug`. Then run `codex`, type `/hooks` and trust the dySco-dayz guard; Codex runs no plugin hook until you do. Differences from Claude Code:
+
+- The guard blocks instead of asking, because Codex hooks cannot ask. The block tells the agent to show you the command so you can run it yourself.
+- The usage log never fires (Codex has no Skill tool to watch), so `/dayz stats` counts Claude Code use only.
 
 ## Check it yourself
 
