@@ -19,7 +19,10 @@ class SiteSeoCheck(unittest.TestCase):
         text = PATH.read_text(encoding="utf-8").lower()
         for must in ("read-only", "meta description", "alt text", "sitemap", "robots.txt",
                      "schema", "canonical", "ranked by impact", "local", "not checked",
-                     "draft", "approve", "no paid tools", "## measured", "an early signal."):
+                     "draft", "approve", "no paid tools", "## measured", "an early signal.",
+                     "gptbot", "oai-searchbot", "claude-searchbot", "perplexitybot", "google-extended",
+                     "training", "raw html", "llms.txt", "no proven effect", "sameas",
+                     "never bypass", "duplicate meta"):
             with self.subTest(rule=must):
                 self.assertIn(must, text)
 

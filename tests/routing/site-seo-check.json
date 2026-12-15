@@ -4,7 +4,8 @@
     "Why are my pages not showing up in Google?",
     "Audit my site's meta descriptions, headings and image alt text",
     "Is my sitemap and robots.txt set up correctly?",
-    "Do a local SEO check on the cafe website"
+    "Do a local SEO check on the cafe website",
+    "Are AI crawlers like GPTBot and PerplexityBot allowed on my site?"
   ],
   "should_not": [
     {

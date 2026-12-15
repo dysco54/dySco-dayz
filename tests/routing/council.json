@@ -1,0 +1,22 @@
+{
+  "should": [
+    "Run a council on whether we should raise prices",
+    "I need a board of advisors to stress this big decision",
+    "Get five different perspectives on moving to the VPS, then a verdict",
+    "Should I hire a second developer? Convene the council"
+  ],
+  "should_not": [
+    {
+      "prompt": "Plan the steps to build the booking feature",
+      "belongs_to": "plans"
+    },
+    {
+      "prompt": "What could this database change break?",
+      "belongs_to": "blast-radius"
+    },
+    {
+      "prompt": "Write a spec for the booking feature",
+      "belongs_to": "spec"
+    }
+  ]
+}

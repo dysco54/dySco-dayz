@@ -42,12 +42,14 @@ Say the route before starting, as a short numbered list: skill, then why. Skip a
 | 13 | `lessons` | something went wrong or surprised you | record it for the next plan |
 | 14 | `handoff` | the context is getting full or the user stops here | a note a fresh session can pick up |
 
+A costly, hard-to-reverse choice in any route (pricing, hiring, a big build, a move) can go to `council` first, for five views and a verdict.
+
 Steps 10 to 12 happen before merge, only when the change is risky or touches what the "when" column names.
 
 ## The marketing route
 
 1. `brand-brief` first, always. If a brief already exists, read it and say so.
-2. Then the one matching skill: `positioning` (who it is for, what is different), `content-plan` (a few weeks of topics), `post-pack` (posts for platforms), `reel-script` (a short video), `site-seo-check` (read-only SEO check). Existing copy to review goes to `copy-check`.
+2. Then the one matching skill: `positioning` (who it is for, what is different), `content-plan` (a few weeks of topics), `post-pack` (posts for platforms), `reel-script` (a short video), `site-seo-check` (read-only SEO check, including AI crawler access), `page-citability-check` (can AI answers quote this page). Existing copy to review goes to `copy-check`.
 3. End with a draft for the user to approve. Nothing is posted, sent or published by this route.
 
 ## Rules that never bend

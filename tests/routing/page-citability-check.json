@@ -1,0 +1,22 @@
+{
+  "should": [
+    "Check whether ChatGPT and Perplexity could quote this page",
+    "Is my services page written so AI answers can cite it?",
+    "Review this page's structure for AI search: answers, headings, facts",
+    "Make this FAQ page easier for AI assistants to quote"
+  ],
+  "should_not": [
+    {
+      "prompt": "Check robots.txt and the sitemap on my site",
+      "belongs_to": "site-seo-check"
+    },
+    {
+      "prompt": "Review the wording of this Instagram caption",
+      "belongs_to": "copy-check"
+    },
+    {
+      "prompt": "Write new copy for the homepage",
+      "belongs_to": "page-copy"
+    }
+  ]
+}
