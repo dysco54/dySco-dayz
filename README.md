@@ -10,9 +10,9 @@ Nothing tracks you. There is no telemetry, analytics, update check or phone-home
 
 Skills are Markdown. Scripts are short, use only the standard library, and exist only where text alone wasn't enough.
 
-`scripts/safety_check.py` is a lightweight pattern scanner. It fails on undeclared network calls, tracking, `eval`, encoded blobs, binaries, hidden Unicode, prompt-injection phrasing, secrets and pipe-to-shell installs, in skill files, scripts and hook commands, and prints how many files it scanned. A clean result means none of its patterns matched; it is not a guarantee that code has no network or tracking behaviour. Read new scripts yourself.
+`scripts/safety_check.py` is a lightweight pattern scanner. It fails on undeclared network calls, tracking, `eval`, encoded blobs, binaries, hidden Unicode, prompt-injection phrasing, secrets and pipe-to-shell installs, in skill files, scripts and hook commands, and prints how many files it scanned. A clean result means none of its patterns matched. Code can still reach the network or track you in ways it does not look for, so read new scripts yourself.
 
-The guard is a safety net, not a sandbox. It reads common shell forms (wrappers like `sudo -u`, `bash -lc`, failed `cd` before a delete, each SQL statement on its own) but a determined command can get past any text check. Keep your agent's own permission settings as the real limit.
+The guard checks command text. It reads common shell forms (wrappers like `sudo -u`, `bash -lc`, a failed `cd` before a delete, each SQL statement on its own), but a determined command can get past any text check, so keep your agent's own permission settings as the real limit.
 
 ## Skills
 
@@ -94,7 +94,7 @@ Every skill has `tests/routing/<skill>.json`: prompts that should trigger it and
 
 ## Pilot: is the pack worth its cost?
 
-`python scripts/pilot.py --budget 5` (local only, never in CI) runs three small tasks from `tests/pilot/tasks` (a tiny edit, a bug fix, a rename with a hidden caller) twice each: plain `claude -p` and the same with this pack through `/dysco-dayz:dayz`. Same model, fresh copies, separate sessions. Hidden acceptance tests are copied in after each run. It records cost, tokens, time, turns and tests passed for every run, failures included, in `tests/pilot/results/`. `--budget` is required and caps the whole pilot. Three tasks are a pilot, not proof.
+`python scripts/pilot.py --budget 5` (local only, never in CI) runs three small tasks from `tests/pilot/tasks` (a tiny edit, a bug fix, a rename with a hidden caller) twice each: plain `claude -p` and the same with this pack through `/dysco-dayz:dayz`. Same model, fresh copies, separate sessions. Hidden acceptance tests are copied in after each run. It records cost, tokens, time, turns and tests passed for every run, failures included, in `tests/pilot/results/`. `--budget` is required and caps the whole pilot. Three tasks give an early sign only.
 
 ## Usage log (off by default)
 

@@ -11,7 +11,7 @@ You run `/dayz <task>`. This skill does no work itself. It reads the task, picks
 
 Read the task and, if needed, the repo. Pick one:
 
-- **Tiny:** a one-line or obvious tweak that adds no logic (wording, a value, a rename in one file). Route: make the edit, then one quick check that proves it: run the tests that cover that line, or show the changed output. Say what you ran. No new test, no plan. A change that adds a branch, a loop, a calculation or touches money, security or data is not tiny: use One PR.
+- **Tiny:** a one-line or obvious tweak that adds no logic (wording, a value, a rename in one file). Route: make the edit, then one quick check that proves it: run the tests that cover that line, or show the changed output. Say what you ran. No new test, no plan. A change that adds a branch, a loop or a calculation, or touches money, security or data, is not tiny: use One PR.
 - **One PR:** a feature or fix that fits in one PR. Use the plan below without `spec` and `tickets`.
 - **Big:** bigger than one PR. Use the whole plan.
 - **Marketing:** posts, copy, reels, SEO, positioning. Use the marketing route below.

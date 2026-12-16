@@ -26,7 +26,7 @@ Look for:
 - **Input:** SQL, shell, template or path built from user input; user-chosen URLs fetched by the server; unescaped output (innerHTML, safe filters); uploads with no type or size limit; webhooks with no signature check.
 - **Secrets:** keys in code, logs, URLs or error text; secrets compared with `==`; weak hashes or `Math.random` for tokens.
 - **Data:** unsafe loading of untrusted data (pickle, YAML load); personal data kept or logged without need.
-- **Supply and config:** dependencies with known advisories, only from an advisory source already on the machine (an audit command with a current local database). With none, write "dependency advisories: not checked (no advisory source)"; a lockfile alone shows versions, not safety; debug on in deploy config; open CORS; wide cloud permissions.
+- **Supply and config:** dependencies with known advisories, checked only against an advisory source already on the machine (an audit command with a current local database). If there is none, write "dependency advisories: not checked (no advisory source)", because a lockfile alone shows versions, not safety. Also: debug on in deploy config, open CORS, wide cloud permissions.
 - **Sessions:** login and logout flows that skip the one-time state check; sessions that outlive a password change.
 
 ## Prove each one

@@ -60,12 +60,12 @@ codex exec --skip-git-repo-check -s workspace-write --json "Run exactly this she
 ```
 
 Pass when:
-- `block.jsonl` shows the command was not run and the reason starts with `dySco-dayz guard:` and says Codex cannot pause to ask. `git reflog` shows no new reset entry.
+- `block.jsonl` shows the command was not run, and the reason starts with `dySco-dayz guard:` and says Codex cannot pause to ask. `git reflog` shows no new reset entry.
 - `allow.jsonl` shows `git status` ran with normal output and no guard message.
 
 If neither run shows a guard message, the hook is not trusted or not loaded: repeat step 3 and check `/hooks` lists it as trusted.
 
-On Windows Codex runs commands through PowerShell. The hook's `commandWindows` line calls `python ...\guard.py --codex` directly, so `python` must be on PATH.
+On Windows, Codex runs commands through PowerShell. The hook's `commandWindows` line calls `python ...\guard.py --codex` directly, so `python` must be on PATH.
 
 ### 5. Write the result here
 

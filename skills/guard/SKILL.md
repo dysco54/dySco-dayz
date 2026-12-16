@@ -19,7 +19,7 @@ Credit: the idea and the pattern list come from gstack's `/careful` (MIT, Garry 
 
 It checks each part of a chained command (`&&`, `;`, `|`), looks inside `bash -c` (also `-lc`, `-ec`), `cmd /c` and `pwsh -Command`, sees through `sudo`, `env`, `xargs`, `nice`, `timeout` and the like (with their options, such as `sudo -u root`, and at full paths such as `/usr/bin/sudo`), and judges each SQL statement on its own.
 
-A recursive delete is allowed without asking when every target is throwaway: `node_modules` (at any path), `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those, joined only by `&&`. After `;`, `||`, `|` or `&`, or a `popd`, the `cd` may have failed or not apply, so a relative delete is asked about. A path with `..` is never throwaway.
+A recursive delete is allowed without asking when every target is throwaway: `node_modules` (at any path), `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those, joined only by `&&`. After `;`, `||`, `|` or `&`, or a `popd`, the `cd` may have failed or no longer apply, so the guard asks before a relative delete. A path with `..` is never throwaway.
 
 Text that is only written to a file (`cat > script.sh <<EOF`) is not checked; text fed to a shell (`bash <<EOF`) is.
 
@@ -29,7 +29,7 @@ No network calls, no files written, no logs. It reads the command, prints a deci
 
 ## Limits
 
-It matches text. A command built at runtime, or a delete inside a script file you then run, gets past it. Someone who wants to get round it can. It is a safety net on top of your agent's own permissions and sandbox, not a replacement. It works only where hooks run on your own computer, not in Codex cloud tasks. For a hard stop, add deny rules to your Claude Code settings as well, for example `"deny": ["Bash(git push --force *)"]`.
+It matches text. A command built at runtime, or a delete inside a script file you then run, gets past it. Someone who wants to get round it can. Use it with your agent's own permissions and sandbox, which do the real limiting. It works only where hooks run on your own computer, not in Codex cloud tasks. For a hard stop, add deny rules to your Claude Code settings as well, for example `"deny": ["Bash(git push --force *)"]`.
 
 ## In Codex
 

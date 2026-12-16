@@ -84,7 +84,7 @@ class ReviewFollowups(unittest.TestCase):
     # Finding 1 and 2: the docs say what the guard and scanner do not do, and where the guard runs
     def test_readme_states_limits_and_surface(self):
         low = (ROOT / "README.md").read_text(encoding="utf-8").lower()
-        for must in ("pattern scanner", "not a guarantee", "cloud", "tested with", "not tested"):
+        for must in ("pattern scanner", "none of its patterns matched", "cloud", "tested with", "not tested"):
             with self.subTest(must=must):
                 self.assertIn(must, low)
 
