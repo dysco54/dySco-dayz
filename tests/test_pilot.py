@@ -91,6 +91,16 @@ class Pilot(unittest.TestCase):
         self.assertEqual(status, "error")
         self.assertIn("auth expired", detail)
 
+    def test_never_uses_an_api_key(self):
+        ok = subprocess.CompletedProcess([], 0, stdout='{"result": "x"}', stderr="")
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "k", "ANTHROPIC_AUTH_TOKEN": "t"}), \
+                mock.patch("subprocess.run", return_value=ok) as run:
+            pilot.call_claude(["claude"], "x", ".")
+        env = run.call_args.kwargs["env"]
+        self.assertNotIn("ANTHROPIC_API_KEY", env)
+        self.assertNotIn("ANTHROPIC_AUTH_TOKEN", env)
+        self.assertIn("api key", pilot.NOTICE.lower())
+
     def test_says_where_it_sends_and_needs_a_budget(self):
         self.assertIn("sends", pilot.NOTICE.lower())
         with self.assertRaises(SystemExit):

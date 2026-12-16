@@ -38,7 +38,9 @@ CONFOUNDS = ("~/.claude/CLAUDE.md and the personal skills folder may load in bot
              "one round of three tasks is a pilot, not proof")
 NOTICE = ("pilot.py SENDS each pilot task and its small fixture project to the model your own `claude` "
           "CLI uses, twice per task per round (baseline and pack). It costs money or plan usage, "
-          "capped by --budget. It is for local use and is never run in CI.")
+          "capped by --budget. It signs in the way your claude CLI does (your plan); any API key in the "
+          "environment is removed for these runs. It is for local use and is never run in CI.")
+KEY_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
 
 
 def load_tasks(root=TASKS):
@@ -58,9 +60,10 @@ def claude_args(arm, task, model, cap):
 
 def call_claude(args, prompt, cwd, timeout=1800):
     """Runs one session. Returns (status, parsed json or {}, detail)."""
+    env = {k: v for k, v in os.environ.items() if k not in KEY_VARS}
     try:
         r = subprocess.run(args, input=prompt, cwd=cwd, capture_output=True, text=True,
-                           timeout=timeout, encoding="utf-8", errors="replace")
+                           timeout=timeout, encoding="utf-8", errors="replace", env=env)
     except subprocess.TimeoutExpired:
         return "timeout", {}, f"no result in {timeout}s"
     except OSError as e:
