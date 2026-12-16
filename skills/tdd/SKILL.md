@@ -13,7 +13,7 @@ The test comes first. If you never saw it fail, you don't know it can catch anyt
 
 Features, bug fixes, behaviour changes and refactors that touch behaviour.
 
-Ask the user before skipping it for: throwaway prototypes, generated code, config files. If a test is truly impractical (needs a big harness, live systems, or only mocks), say so, then use the closest real check instead (a script, a command you run, a browser check), and report that. A bad test is worse than none.
+Ask the user before skipping it for throwaway prototypes and generated code. For a wording or config change, use the smallest check that proves the outcome (the page shows the new text, the setting loads) instead of inventing a unit test. If a test is truly impractical (needs a big harness, live systems, or only mocks), say so, then use the closest real check instead (a script, a command you run, a browser check), and report that. A bad test is worse than none.
 
 ## Before the first test
 
@@ -28,7 +28,7 @@ One test at a time. One behaviour, one test, one small fix, repeat. Don't write 
 1. **Red.** Write one test for one behaviour. Name it for the behaviour ("rejects an empty email"). "And" in the name means two tests.
 2. **Watch it fail, for the right reason.** Run it. It must fail (not error) with the message you expected, because the feature is missing, not because of a typo, bad import or wrong setup. Passes straight away? It tests something that already works: fix the test. Errors? Fix the error and run again.
 3. **Green.** Write the minimal code that passes. No extra options, no future features, no tidying other code.
-4. **Watch it pass.** Run the test, then the whole suite. Output should be clean.
+4. **Watch it pass.** Run the test, plus the tests the change can affect (same module, its callers). Output should be clean. The whole suite runs once at the end (Done means), and earlier only if the change is broad.
 5. **Refactor.** Only when green: remove duplication, improve names. Add no behaviour. Re-run after each step.
 6. Next failing test.
 

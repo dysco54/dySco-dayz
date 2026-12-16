@@ -1,6 +1,8 @@
 # dySco-dayz
 
-A skill stack for Claude Code and other coding agents, built by taking apart well-used public skill packs, keeping the parts that work, and rewriting them.
+An opinionated, inspectable workflow pack for Claude Code and supported local Codex setups. It helps agents plan, test, review and hand over work with explicit evidence. Its local checks catch selected command and content risks. Skill effectiveness and cost improvements are being evaluated.
+
+Built by taking apart well-used public skill packs, keeping the parts that work, and rewriting them.
 
 Every skill works alone: take one folder, or install the whole plugin.
 
@@ -8,7 +10,9 @@ Nothing tracks you. There is no telemetry, analytics, update check or phone-home
 
 Skills are Markdown. Scripts are short, use only the standard library, and exist only where text alone wasn't enough.
 
-`scripts/safety_check.py` checks every skill and fails on undeclared network calls, tracking, `eval`, encoded blobs, binaries, hidden Unicode, prompt-injection phrasing, secrets and pipe-to-shell installs.
+`scripts/safety_check.py` is a lightweight pattern scanner. It fails on undeclared network calls, tracking, `eval`, encoded blobs, binaries, hidden Unicode, prompt-injection phrasing, secrets and pipe-to-shell installs, in skill files, scripts and hook commands, and prints how many files it scanned. A clean result means none of its patterns matched; it is not a guarantee that code has no network or tracking behaviour. Read new scripts yourself.
+
+The guard is a safety net, not a sandbox. It reads common shell forms (wrappers like `sudo -u`, `bash -lc`, failed `cd` before a delete, each SQL statement on its own) but a determined command can get past any text check. Keep your agent's own permission settings as the real limit.
 
 ## Skills
 
@@ -63,6 +67,14 @@ All 24 skills load as `dysco-dayz:<name>`; type `$` in Codex to pick one, for ex
 
 - The guard blocks instead of asking, because Codex hooks cannot ask. The block tells the agent to show you the command so you can run it yourself.
 - The usage log never fires (Codex has no Skill tool to watch), so `/dayz stats` counts Claude Code use only.
+- The guard runs only where Codex runs commands on your own computer. Codex does not run plugin command hooks in cloud tasks, so there the guard is off even if the skills load.
+- `handoff` carries `agents/openai.yaml` with `allow_implicit_invocation: false`, so Codex only runs it when you call it.
+
+### Tested with
+
+- Claude Code on Windows 11 and Linux (CI: Ubuntu, Python 3.12).
+- Codex CLI 0.173.0 on Windows 11: install from a local marketplace, discovery of the skills, `handoff` hidden from automatic use and loading when called. The guard firing inside a real Codex session is not tested yet. See `docs/codex-run-record.md`.
+- Not tested: macOS, Codex cloud tasks, Codex CLI 0.176 or later (which lists skills without descriptions by default).
 
 ## Check it yourself
 
@@ -78,7 +90,11 @@ Both need only Python 3.
 Every skill has `tests/routing/<skill>.json`: prompts that should trigger it and near-miss prompts that belong to another skill.
 
 - **CI shape test** (`tests/test_routing_shape.py`): every skill has a routing file, enough prompts, real `belongs_to` names, no prompt claimed by two skills, and each description shares a keyword with its prompts. No model is called.
-- **Local model check** (`python scripts/route_check.py`, never in CI): asks your own `claude` CLI which one skill fits each prompt and prints precision and recall per skill. It sends the prompts and the skill descriptions to the model your CLI uses, and costs tokens, so it asks first. `--sample` runs at most 2 "should" and 1 "should_not" prompt per skill; `--skill NAME` runs one skill.
+- **Local model check** (`python scripts/route_check.py`, never in CI): asks your own `claude` CLI which one skill fits each prompt and prints precision and recall per skill. It sends the prompts and the skill descriptions to the model your CLI uses, and costs tokens, so it asks first. `--sample` runs at most 2 "should" and 1 "should_not" prompt per skill; `--skill NAME` runs one skill. It also runs `tests/routing_extra/`: requests where the right answer is no skill, explicit `/skill` and `$dysco-dayz:skill` calls, and multi-step requests for `dayz`. `--names-only` drops the descriptions, as Codex CLI 0.176+ does. A failed or unreadable model call stops the score and exits 2; it is never counted as a "none" answer.
+
+## Pilot: is the pack worth its cost?
+
+`python scripts/pilot.py --budget 5` (local only, never in CI) runs three small tasks from `tests/pilot/tasks` (a tiny edit, a bug fix, a rename with a hidden caller) twice each: plain `claude -p` and the same with this pack through `/dysco-dayz:dayz`. Same model, fresh copies, separate sessions. Hidden acceptance tests are copied in after each run. It records cost, tokens, time, turns and tests passed for every run, failures included, in `tests/pilot/results/`. `--budget` is required and caps the whole pilot. Three tasks are a pilot, not proof.
 
 ## Usage log (off by default)
 

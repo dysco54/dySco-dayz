@@ -1,6 +1,7 @@
 """route_check.py logic, tested with the model call replaced. The real call is local only."""
 import importlib.util
 import io
+import subprocess
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -26,7 +27,7 @@ class RouteCheck(unittest.TestCase):
     def test_parse_answer(self):
         for text, want in [("tdd", "tdd"), ("  QA.\n", "qa"), ("`spec`", "spec"),
                            ("none", "none"), ("I think tdd fits", "tdd"),
-                           ("tdd or qa", "none"), ("", "none"), ("banana", "none")]:
+                           ("tdd or qa", rc.UNPARSED), ("", rc.UNPARSED), ("banana", rc.UNPARSED)]:
             with self.subTest(text=text):
                 self.assertEqual(rc.parse_answer(text, set(SKILLS)), want)
 
@@ -55,7 +56,8 @@ class RouteCheck(unittest.TestCase):
                         "should_not": [{"prompt": "click through the page now", "belongs_to": "qa"}]},
                 "qa": {"should": ["click through the pages", "qa the site"],
                        "should_not": [{"prompt": "write tests first here", "belongs_to": "tdd"}]}}
-        with mock.patch.object(rc, "ask_model", side_effect=["tdd", "tdd", "qa", "qa", "qa", "tdd"]) as m:
+        ok = [rc.Reply("ok", t) for t in ["tdd", "tdd", "qa", "qa", "qa", "tdd"]]
+        with mock.patch.object(rc, "ask_model", side_effect=ok) as m:
             out = io.StringIO()
             with redirect_stdout(out):
                 code = rc.run(SKILLS, data, sample=False)
@@ -63,6 +65,53 @@ class RouteCheck(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("tdd", out.getvalue())
         self.assertIn("precision", out.getvalue())
+
+    # Outside review, 15/12/2026: a failed call must not become a "none" answer
+    def test_failed_call_is_an_error_not_none(self):
+        fail = subprocess.CompletedProcess([], 1, stdout="", stderr="auth expired")
+        with mock.patch("subprocess.run", return_value=fail):
+            r = rc.ask_model("x")
+        self.assertEqual(r.status, "error")
+        self.assertIn("auth expired", r.detail)
+
+    def test_timeout_is_its_own_status(self):
+        with mock.patch("subprocess.run", side_effect=subprocess.TimeoutExpired("claude", 180)):
+            self.assertEqual(rc.ask_model("x").status, "timeout")
+
+    def test_run_with_failures_reports_them_and_exits_nonzero(self):
+        data = {"tdd": {"should": ["write tests first please", "test first for this"], "should_not": []}}
+        replies = [rc.Reply("error", "", "auth expired"), rc.Reply("timeout", "", "")]
+        with mock.patch.object(rc, "ask_model", side_effect=replies):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = rc.run(SKILLS, data, sample=False)
+        self.assertEqual(code, 2)
+        text = out.getvalue().lower()
+        self.assertIn("incomplete", text)
+        self.assertIn("auth expired", text)
+        self.assertNotIn("0/2 routed as expected", text)
+
+    def test_unparsed_answer_is_counted_apart(self):
+        data = {"tdd": {"should": ["write tests first please"], "should_not": []}}
+        with mock.patch.object(rc, "ask_model", side_effect=[rc.Reply("ok", "banana")]):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = rc.run(SKILLS, data, sample=False)
+        self.assertEqual(code, 2)
+        self.assertIn("unparsed", out.getvalue().lower())
+
+    def test_none_and_explicit_cases_load(self):
+        extra = rc.load_extra()
+        self.assertTrue(any(e is None for _, e in extra["none"]))
+        self.assertTrue(extra["explicit"])
+        names = set(rc.descriptions())
+        for _, e in extra["explicit"]:
+            self.assertIn(e, names)
+
+    def test_names_only_prompt_leaves_out_descriptions(self):
+        p = rc.build_prompt(SKILLS, "add a test first", names_only=True)
+        self.assertIn("tdd", p)
+        self.assertNotIn("writes tests first", p)
 
     def test_says_where_prompts_go_and_needs_a_yes(self):
         self.assertIn("claude", rc.NOTICE)

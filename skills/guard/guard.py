@@ -14,7 +14,27 @@ import re
 import sys
 
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh"}
-WRAPPERS = {"sudo", "doas", "env", "nohup", "time", "nice", "xargs", "command", "exec"}
+WRAPPERS = {"sudo", "doas", "env", "nohup", "time", "nice", "xargs", "command", "exec", "timeout",
+            "stdbuf", "ionice", "chrt", "taskset", "setsid"}
+# Wrapper options that take a value in the next token (so the value is not read as the command)
+WRAPPER_VALUE_OPTS = {
+    "sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-T", "-U", "-R"},
+    "doas": {"-u", "-C"},
+    "env": {"-u", "-C", "-S", "--unset", "--chdir", "--split-string"},
+    "nice": {"-n", "--adjustment"},
+    "time": {"-f", "-o", "--format", "--output"},
+    "xargs": {"-I", "-n", "-P", "-L", "-s", "-d", "-E", "-a", "--max-args", "--max-procs",
+              "--delimiter", "--arg-file", "--replace"},
+    "exec": {"-a"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
+    "stdbuf": {"-i", "-o", "-e"},
+    "ionice": {"-c", "-n", "-p"},
+    "taskset": set(),
+    "chrt": set(),
+}
+# Wrappers whose first plain argument is a value, not the command (timeout 30 rm ...)
+WRAPPER_LEADING_VALUE = {"timeout": 1, "chrt": 1, "taskset": 1}
+DIR_CHANGES = {"cd", "pushd", "popd", "chdir", "set-location", "sl", "push-location", "pop-location"}
 SQL_CLIENTS = {"psql", "mysql", "mariadb", "sqlite3", "mongosh", "mongo", "redis-cli",
                "cockroach", "clickhouse-client", "sqlcmd", "duckdb"}
 PS_DELETE = {"remove-item", "ri", "del", "erase", "rd", "rmdir"}
@@ -111,19 +131,53 @@ def expand(token, env):
     return VAR_REF.sub(lambda m: env.get(m.group(1), m.group(0)), token)
 
 
+def command_name(token):
+    """The bare command name: /usr/bin/sudo and sudo.exe are both sudo."""
+    name = token.replace("\\", "/").split("/")[-1].lower()
+    return name[:-4] if name.endswith(".exe") else name
+
+
 def strip_wrappers(tokens):
     i = 0
     while i < len(tokens):
         t = tokens[i]
+        name = command_name(t)
         if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t):
             i += 1
-        elif t.lower() in WRAPPERS:
+        elif name in WRAPPERS:
+            value_opts = WRAPPER_VALUE_OPTS.get(name, set())
             i += 1
-            while i < len(tokens) and tokens[i].startswith("-"):
+            while i < len(tokens) and tokens[i].startswith("-") and tokens[i] != "--":
+                opt = tokens[i]
                 i += 1
+                if opt in value_opts and i < len(tokens):
+                    i += 1  # skip the option's value
+            if i < len(tokens) and tokens[i] == "--":
+                i += 1
+            if name == "env":
+                while i < len(tokens) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tokens[i]):
+                    i += 1
+            i += min(WRAPPER_LEADING_VALUE.get(name, 0), max(len(tokens) - i - 1, 0))
         else:
             break
     return tokens[i:]
+
+
+def shell_payload(args):
+    """The command string a shell runs with -c, also in combined forms like -lc or -ec."""
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("-o", "+o", "-O", "+O", "--rcfile", "--init-file"):
+            i += 2
+            continue
+        if a.startswith("-") and not a.startswith("--") and "c" in a[1:]:
+            rest = [x for x in args[i + 1:] if not x.startswith("-")]
+            return rest[0] if rest else ""
+        if not a.startswith(("-", "+")):
+            return None  # a script file, not -c
+        i += 1
+    return None
 
 
 def clean_path(path):
@@ -245,8 +299,10 @@ def check_sql(raw):
         return ("ask", "SQL DROP")
     if re.search(r"\btruncate\b", s):
         return ("ask", "SQL TRUNCATE")
-    if re.search(r"\bdelete\s+from\b", s) and not re.search(r"\bwhere\b", s):
-        return ("ask", "SQL DELETE with no WHERE")
+    # Judge each statement alone, so a WHERE in another statement does not cover this DELETE
+    for statement in s.split(";"):
+        if re.search(r"\bdelete\s+from\b", statement) and not re.search(r"\bwhere\b", statement):
+            return ("ask", "SQL DELETE with no WHERE")
     if re.search(r"\bflush(all|db)\b", s):
         return ("ask", "wipes a Redis database")
     return None
@@ -267,16 +323,15 @@ def check_segment(tokens, raw, depth, in_temp=False):
     tokens = strip_wrappers(tokens)
     if not tokens:
         return None
-    cmd = tokens[0].replace("\\", "/").split("/")[-1].lower()
-    if cmd.endswith(".exe"):
-        cmd = cmd[:-4]
+    cmd = command_name(tokens[0])
     args = tokens[1:]
     low = [a.lower() for a in args]
 
     if depth < 3:
-        if cmd in SHELLS and "-c" in args:
-            i = args.index("-c")
-            return check_command(args[i + 1], depth + 1) if i + 1 < len(args) else None
+        if cmd in SHELLS:
+            payload = shell_payload(args)
+            if payload:
+                return check_command(payload, depth + 1)
         if cmd == "cmd" and low[:1] in (["/c"], ["/k"]):
             return check_command(payload_after(raw, r"/c|/k"), depth + 1)
         if cmd in ("pwsh", "powershell"):
@@ -330,9 +385,15 @@ def check_command(text, depth=0):
                 env[name] = expand(value, env)
             continue
         tokens = [expand(t, env) for t in tokens]
+        # A temp folder counts only while every step since the cd is joined by &&. After ; || | or &
+        # the cd may have failed or run elsewhere, so a relative delete could hit the start folder.
+        if sep != "&&":
+            in_temp = False
         head = strip_wrappers(tokens)
-        if head[:1] in (["cd"], ["pushd"], ["Set-Location"]):
-            in_temp = len(head) > 1 and is_temp(head[1])
+        if head and command_name(head[0]) in DIR_CHANGES:
+            name = command_name(head[0])
+            moves_in = name in ("cd", "pushd", "chdir", "set-location", "sl", "push-location")
+            in_temp = moves_in and len(head) > 1 and is_temp(head[1])
             continue
         found = check_segment(tokens, raw, depth, in_temp)
         if sep == "|":

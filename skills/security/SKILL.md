@@ -26,7 +26,7 @@ Look for:
 - **Input:** SQL, shell, template or path built from user input; user-chosen URLs fetched by the server; unescaped output (innerHTML, safe filters); uploads with no type or size limit; webhooks with no signature check.
 - **Secrets:** keys in code, logs, URLs or error text; secrets compared with `==`; weak hashes or `Math.random` for tokens.
 - **Data:** unsafe loading of untrusted data (pickle, YAML load); personal data kept or logged without need.
-- **Supply and config:** dependencies with known advisories (read the lockfile, no network); debug on in deploy config; open CORS; wide cloud permissions.
+- **Supply and config:** dependencies with known advisories, only from an advisory source already on the machine (an audit command with a current local database). With none, write "dependency advisories: not checked (no advisory source)"; a lockfile alone shows versions, not safety; debug on in deploy config; open CORS; wide cloud permissions.
 - **Sessions:** login and logout flows that skip the one-time state check; sessions that outlive a password change.
 
 ## Prove each one
@@ -39,12 +39,12 @@ For each candidate, write down:
 
 ## Independent verification
 
-The finder never signs off its own work. For each finding, hand a fresh reader (a separate subagent if you have one, otherwise a later pass with the reasoning hidden) only the claim and the `file:line`, not your argument. Ask: "Is this exploitable? Try to show it is not." Then:
+The finder never signs off its own work. For each finding, hand a fresh reader (a separate subagent if you have one) only the claim and the `file:line`, not your argument. Ask: "Is this exploitable? Try to show it is not." Then:
 - **Confirmed:** verifier found the same path. Keep.
 - **Disputed:** verifier found a guard you missed or a step that fails. Re-check the disputed step yourself; keep only if it still stands, and record both views.
 - **Dismissed:** record why, so it is not raised again.
 
-Two readers agreeing is not proof. Evidence from step 4 above is. Keep confidence honest: 9-10 reproduced, 7-8 traced and confirmed, 5-6 plausible (list apart, marked unconfirmed), 4 or less drop.
+With no subagent, do a later pass yourself and call it structured self-review, not independent: the same context has seen the reasoning. Two readers agreeing is not proof. Evidence from step 4 above is. Keep confidence honest: 9-10 reproduced, 7-8 traced and confirmed, 5-6 plausible (list apart, marked unconfirmed), 4 or less drop.
 
 ## The ledger
 
@@ -60,7 +60,16 @@ verifier: confirmed, same path
 first seen: <commit>   last audited: <commit>
 ```
 
-The fingerprint is file, function and kind, not a line number, so a moved line is the same finding. Before adding, search for the fingerprint: update it, never duplicate. Dismissed findings stay in the ledger with their reason. A finding whose code is gone or fixed is marked `resolved` only after you re-read the code. End each run with a line `last audited: <commit>` and the date.
+The fingerprint is file, function and kind, not a line number, so a moved line is the same finding. Before adding, search for the fingerprint: update it, never duplicate. Dismissed findings stay in the ledger with their reason. A finding whose code is gone or fixed is marked `resolved` only after you re-read the code. End each run with a checkpoint:
+
+```
+last audited: <commit>  date: <date>
+mode: full | change | incremental (from <commit>)
+covered: <paths or areas>   excluded: <paths not read, and why>
+full baseline: yes, at <commit> | none yet
+```
+
+An incremental audit starts only from a checkpoint whose `full baseline` is yes; a change audit never counts as one.
 
 ## What to hand back
 

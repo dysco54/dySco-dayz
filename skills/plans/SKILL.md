@@ -48,7 +48,7 @@ Then the steps. Each step has:
 - Nothing in the plan is outside the spec. Anything extra is cut or put to the user.
 - One line per risk the spec leaves open (odd input, empty, huge, repeated, half-finished). Where the spec is silent on what should happen, ask the user; do not pick a behaviour yourself.
 
-Show the plan and get a yes before running it. A plan the user has not seen is a draft.
+Show the plan and get a yes before running it. A plan the user has not seen is a draft. If the user already approved this exact scope ("do all of it"), say that and go; ask again only if the plan adds something they did not approve.
 
 ## Run the plan
 
@@ -78,7 +78,7 @@ Always ask before: anything destructive or irreversible, a merge or push to a sh
 
 ## Finish
 
-- Run every check once more from a clean state, then the repo's whole test suite.
+- Re-run a step's check only if a later step changed what it covers. Then run the repo's whole test suite once, from a clean state.
 - Compare the ledger with the plan: every step done, every change noted.
 - If the repo has `docs/lessons/` and something went wrong or surprised you, add one short lesson.
 - Report: steps done, what changed from the plan and why, what you did not check.

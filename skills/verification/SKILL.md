@@ -15,7 +15,7 @@ Before any success claim, in order:
 
 1. **Name the claim** ("tests pass", "bug fixed", "page loads").
 2. **Pick the command that would prove it,** against the real thing, not a stand-in.
-3. **Run it fresh and in full.** Not an earlier run, not a partial run, not a cached result.
+3. **Run it after the last change it covers, and in full.** Not a partial run or a cached result. An earlier run still counts only under the rule below.
 4. **Read all of the output.** Check the exit code, count the failures, look for skipped tests and warnings.
 5. **Compare output to claim.** If they differ, report the real state with the output. If they match, make the claim and quote the evidence.
 
@@ -34,9 +34,13 @@ If you skip a step, you did not verify. Say "not run" instead.
 | Requirements met | A line-by-line checklist | "Tests pass" |
 | Subagent finished | The real diff matches the report | The subagent's own summary |
 
+## When an earlier run still counts
+
+A run from this session still counts if nothing it covers has changed since: the code it tests, the dependencies, the build, the environment and the data it reads. Quote it with what it covered. Any such change, or not knowing, means run it again. Do not re-run only because a new skill started; re-running unchanged code adds no evidence.
+
 ## Red, then green
 
-A test that cannot fail proves nothing. For a fix or a new test: run it with the fix in place (green), take the fix out in a throwaway copy or worktree and run it again (must be red), put the fix back and run it once more (green). Never leave the real checkout broken.
+A test that cannot fail proves nothing. For a fix or a new test (if tdd already did this undo-the-fix proof and nothing changed since, quote that run): run it with the fix in place (green), take the fix out in a throwaway copy or worktree and run it again (must be red), put the fix back and run it once more (green). Never leave the real checkout broken.
 
 ## Requirements
 

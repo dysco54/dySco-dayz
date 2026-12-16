@@ -1,0 +1,13 @@
+{
+  "note": "Requests no dySco-dayz skill should take. The right answer is none.",
+  "prompts": [
+    "What's the capital of Portugal?",
+    "Convert 72 degrees Fahrenheit to Celsius",
+    "Explain what a Python list comprehension is",
+    "Translate 'good morning' into Spanish",
+    "What time zone is Perth in?",
+    "Summarise this paragraph in one sentence: the meeting moved to Thursday because two people were away",
+    "Rename this variable from x to total in the file I pasted",
+    "What does HTTP status 418 mean?"
+  ]
+}

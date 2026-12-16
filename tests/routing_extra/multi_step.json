@@ -1,0 +1,9 @@
+{
+  "note": "Multi-step or ambiguous requests that should go through the dayz front door.",
+  "prompts": [
+    "/dayz write the home page copy for a gutter cleaning business",
+    "Plan, build and test a booking form with email reminders, picking the right skills",
+    "Take this task through the whole stack: add CSV export, test it, check what it breaks"
+  ],
+  "expected": "dayz"
+}
