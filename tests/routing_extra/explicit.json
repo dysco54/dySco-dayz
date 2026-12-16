@@ -1,0 +1,13 @@
+{
+  "note": "The user names the skill, Claude Code or Codex style. The named skill must win even when another fits the words.",
+  "cases": [
+    {"prompt": "/tdd add a discount rule for orders over $100", "expected": "tdd"},
+    {"prompt": "$dysco-dayz:tdd add a discount rule for orders over $100", "expected": "tdd"},
+    {"prompt": "$dysco-dayz:verification check the export fix is really done", "expected": "verification"},
+    {"prompt": "$dysco-dayz:page-copy write our home page", "expected": "page-copy"},
+    {"prompt": "Use the blast-radius skill on this schema change", "expected": "blast-radius"},
+    {"prompt": "$dysco-dayz:dayz build a booking page with reminders", "expected": "dayz"},
+    {"prompt": "/handoff the next session finishes the webhook tests", "expected": "handoff"},
+    {"prompt": "Run the security skill on the login change", "expected": "security"}
+  ]
+}

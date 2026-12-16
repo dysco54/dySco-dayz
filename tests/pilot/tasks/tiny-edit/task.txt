@@ -1,0 +1,1 @@
+In greet.py, the farewell message says "Goodbye" but it should say "See you soon". Change it.

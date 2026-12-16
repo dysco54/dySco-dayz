@@ -85,7 +85,9 @@ TRICKY = [
 SCRATCH_CD = [
     ("cd /tmp/work && rm -rf pack", ALLOW),
     ('cd "$CLAUDE_JOB_DIR/tmp" && rm -rf pack6 audit_out', ALLOW),
-    ("cd $TMPDIR/x; rm -rf out2", ALLOW),
+    ("cd $TMPDIR/x && rm -rf out2", ALLOW),
+    # after ; the cd may have failed, so this is no longer treated as temp (review 15/12/2026)
+    ("cd $TMPDIR/x; rm -rf out2", ASK),
     ("cd C:/Users/me/.claude/jobs/ab12/tmp && rm -rf shots", ALLOW),
     ("rm -rf $CLAUDE_JOB_DIR/tmp/pack", ALLOW),
     ("rm -rf /tmp/x/pack", ALLOW),
@@ -144,7 +146,52 @@ ABSOLUTE_SCRATCH = [
 ]
 
 
+# Outside review, 15/12/2026: ordinary forms that got past the guard
+REVIEW_GAPS = [
+    ("bash -lc 'rm -rf /etc'", DENY),
+    ("sh -ec 'rm -rf /srv/app'", ASK),
+    ("bash -o pipefail -c 'rm -rf /etc'", DENY),
+    ("/bin/bash -c 'rm -rf /etc'", DENY),
+    ("sudo -u root rm -rf /etc", DENY),
+    ("sudo --user=root rm -rf /etc", DENY),
+    ("/usr/bin/sudo rm -rf /etc", DENY),
+    ("env -u HOME rm -rf /etc", DENY),
+    ("nice -n 10 rm -rf /srv/app", ASK),
+    ("timeout 30 rm -rf /srv/app", ASK),
+    ("xargs -I {} rm -rf /srv/app", ASK),
+    # a failed cd leaves the delete in the starting folder
+    ("cd /tmp/does-not-exist || rm -rf src", ASK),
+    ("cd /tmp/does-not-exist; rm -rf src", ASK),
+    ("cd /tmp/x && ls || rm -rf src", ASK),
+    ("cd /tmp/x | rm -rf src", ASK),
+    ("cd /tmp/x & rm -rf src", ASK),
+    ("pushd /tmp; popd; rm -rf src", ASK),
+    ("pushd /tmp && popd && rm -rf src", ASK),
+    ("cd /tmp/x && cd - && rm -rf src", ASK),
+    ("cd /tmp/x && cd && rm -rf src", ASK),
+    # each SQL statement on its own
+    ("psql -c 'SELECT * FROM config WHERE id = 1; DELETE FROM users'", ASK),
+    ("psql -c 'DELETE FROM users; SELECT 1 WHERE true'", ASK),
+    ("psql -c 'DELETE FROM a WHERE id = 1; DELETE FROM b WHERE id = 2'", ALLOW),
+]
+
+
 class GuardDecisions(unittest.TestCase):
+    def test_review_gaps(self):
+        for command, expected in REVIEW_GAPS:
+            with self.subTest(command=command):
+                decision, _ = run_guard(command)
+                self.assertEqual(decision, expected)
+
+    def test_codex_flag_turns_review_gaps_into_blocks(self):
+        for command in ("bash -lc 'rm -rf /etc'", "cd /tmp/nope || rm -rf src"):
+            with self.subTest(command=command):
+                payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})
+                proc = subprocess.run([sys.executable, str(GUARD), "--codex"], input=payload,
+                                      capture_output=True, text=True, timeout=10)
+                out = json.loads(proc.stdout)["hookSpecificOutput"]
+                self.assertEqual(out["permissionDecision"], DENY)
+
     def test_cases(self):
         for command, expected in CASES + TRICKY + SCRATCH_CD + HEREDOCS + POWERSHELL + ABSOLUTE_SCRATCH:
             with self.subTest(command=command):

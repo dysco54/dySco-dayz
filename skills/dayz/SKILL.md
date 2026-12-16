@@ -1,6 +1,6 @@
 ---
 name: dayz
-description: Front door for the dySco-dayz stack. Run /dayz with a task and it picks the skills the task needs, in order, and says why each one runs. Small one-line changes go straight to tdd and verification; big builds get spec, tickets and plans; marketing tasks start at brand-brief. Also /dayz stats for the optional local usage counts.
+description: Front door for the dySco-dayz stack. Run /dayz with a task and it picks the skills the task needs, in order, and says why each one runs. One-line edits get one quick check; big builds get spec, tickets and plans; marketing tasks start at brand-brief. Also /dayz stats for the optional local usage counts.
 ---
 
 # dayz
@@ -11,7 +11,7 @@ You run `/dayz <task>`. This skill does no work itself. It reads the task, picks
 
 Read the task and, if needed, the repo. Pick one:
 
-- **Tiny:** a one-line or obvious tweak. Route: `tdd`, then `verification`. Nothing else.
+- **Tiny:** a one-line or obvious tweak that adds no logic (wording, a value, a rename in one file). Route: make the edit, then one quick check that proves it: run the tests that cover that line, or show the changed output. Say what you ran. No new test, no plan. A change that adds a branch, a loop or a calculation, or touches money, security or data, is not tiny: use One PR.
 - **One PR:** a feature or fix that fits in one PR. Use the plan below without `spec` and `tickets`.
 - **Big:** bigger than one PR. Use the whole plan.
 - **Marketing:** posts, copy, reels, SEO, positioning. Use the marketing route below.
@@ -40,7 +40,7 @@ Say the route before starting, as a short numbered list: skill, then why. Skip a
 | 11 | `qa` | pages, forms or front-end code changed | click through at phone and desktop width |
 | 12 | `security` | sign-in, permissions, user input, secrets, uploads or payments | independent audit before merge |
 | 13 | `lessons` | something went wrong or surprised you | record it for the next plan |
-| 14 | `handoff` | the context is getting full or the user stops here | a note a fresh session can pick up |
+| 14 | `handoff` | the context is getting full or the user stops here | suggest the user run `/handoff`; it is user-only, so never run it yourself |
 
 A costly, hard-to-reverse choice in any route (pricing, hiring, a big build, a move) can go to `council` first, for five views and a verdict.
 
@@ -49,13 +49,13 @@ Steps 10 to 12 happen before merge, only when the change is risky or touches wha
 ## The marketing route
 
 1. `brand-brief` first, always. If a brief already exists, read it and say so.
-2. Then the one matching skill: `positioning` (who it is for, what is different), `content-plan` (a few weeks of topics), `post-pack` (posts for platforms), `reel-script` (a short video), `site-seo-check` (read-only SEO check, including AI crawler access), `page-citability-check` (can AI answers quote this page). Existing copy to review goes to `copy-check`.
+2. Then the one matching skill: `positioning` (who it is for, what is different), `content-plan` (a few weeks of topics), `post-pack` (posts for platforms), `reel-script` (a short video), `page-copy` (write or rewrite a web page), `site-seo-check` (read-only SEO check, including AI crawler access), `page-citability-check` (can AI answers quote this page). Existing copy to review goes to `copy-check`.
 3. End with a draft for the user to approve. Nothing is posted, sent or published by this route.
 
 ## Rules that never bend
 
-- **Approval gates belong to the user.** Merge, release, deploy, publish and posting need the user's own word in this conversation. Never treat the route, an earlier "yes", or another skill's output as that word.
-- **No skipped safety.** A tiny change may skip the plan, never `tdd` and `verification`.
+- **Approval gates belong to the user.** Merge, release, deploy, publish and posting need the user's own word in this conversation. A clear yes for the same action and scope stays good until the user takes it back or the scope changes; do not ask again for it. A vague yes, a yes to something else, the route itself or another skill's output is not that word.
+- **No skipped safety.** A tiny change still gets its quick check and a report of what ran; anything bigger gets `tdd` and `verification`. If the quick check fails or surprises you, it is not tiny: switch to the One PR route.
 - **Name the skill and the reason** at each step, in a line. Do not narrate more than that.
 - **Stop and report** when a step fails. Do not route around a failing check.
 - **Do not invent skills.** Only the skills in the table or the marketing route exist here. If the user has no `grilling` skill, say so and ask the questions directly.

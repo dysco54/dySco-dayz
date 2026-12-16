@@ -17,9 +17,9 @@ Credit: the idea and the pattern list come from gstack's `/careful` (MIT, Garry 
 | Ask first | Any other recursive delete; force-push or `--force-with-lease`; remote branch delete; `reset --hard`; `clean -f`; `checkout --`; `restore`; `stash drop`; history rewrites; `branch -D`; SQL `DROP`, `TRUNCATE`, or `DELETE` with no `WHERE`; `FLUSHALL`; `terraform destroy`; cloud deletes; `kubectl delete`; docker prune; `find -delete`; `rsync --delete`; piping a download into a shell; encoded PowerShell |
 | Allow | Everything else |
 
-It checks each part of a chained command (`&&`, `;`, `|`), looks inside `bash -c`, `cmd /c` and `pwsh -Command`, and sees through `sudo`, `env` and `xargs`.
+It checks each part of a chained command (`&&`, `;`, `|`), looks inside `bash -c` (also `-lc`, `-ec`), `cmd /c` and `pwsh -Command`, sees through `sudo`, `env`, `xargs`, `nice`, `timeout` and the like (with their options, such as `sudo -u root`, and at full paths such as `/usr/bin/sudo`), and judges each SQL statement on its own.
 
-A recursive delete is allowed without asking when every target is throwaway: `node_modules` (at any path), `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those. A path with `..` is never throwaway.
+A recursive delete is allowed without asking when every target is throwaway: `node_modules` (at any path), `dist`, `build`, `.next`, `.venv` and other build or cache folders, anything under `/tmp`, `$TMPDIR` or `$CLAUDE_JOB_DIR/tmp`, or a relative path after a `cd` into one of those, joined only by `&&`. After `;`, `||`, `|` or `&`, or a `popd`, the `cd` may have failed or no longer apply, so the guard asks before a relative delete. A path with `..` is never throwaway.
 
 Text that is only written to a file (`cat > script.sh <<EOF`) is not checked; text fed to a shell (`bash <<EOF`) is.
 
@@ -29,7 +29,7 @@ No network calls, no files written, no logs. It reads the command, prints a deci
 
 ## Limits
 
-It matches text. A command built at runtime, or a delete inside a script file you then run, gets past it. Someone who wants to get round it can. For a hard stop, add deny rules to your Claude Code settings as well, for example `"deny": ["Bash(git push --force *)"]`.
+It matches text. A command built at runtime, or a delete inside a script file you then run, gets past it. Someone who wants to get round it can. Use it with your agent's own permissions and sandbox, which do the real limiting. It works only where hooks run on your own computer, not in Codex cloud tasks. For a hard stop, add deny rules to your Claude Code settings as well, for example `"deny": ["Bash(git push --force *)"]`.
 
 ## In Codex
 
@@ -56,4 +56,4 @@ Needs Python 3 (standard library only) and `sh` (Git Bash on Windows).
 
 ## Measured
 
-13/12/2026: 15,374 unique Bash commands replayed from one developer's real Claude Code sessions. Guard asked on 109 (0.7%) and blocked none. A sample of 40 of the 47 recursive-delete asks was reviewed by hand: all were real deletes whose folder could not be shown to be throwaway. How many dangerous commands it misses has not been measured beyond the 91 decision tests in `tests/test_guard.py`, which all pass.
+13/12/2026: 15,374 unique Bash commands replayed from one developer's real Claude Code sessions. Guard asked on 109 (0.7%) and blocked none. A sample of 40 of the 47 recursive-delete asks was reviewed by hand: all were real deletes whose folder could not be shown to be throwaway. How many dangerous commands it misses has not been measured beyond the decision tests in `tests/test_guard.py`, which all pass. An outside review on 15/12/2026 found six ordinary forms it let through (`bash -lc`, `sudo -u root`, `/usr/bin/sudo`, a failed `cd` before a delete, `pushd`/`popd`, and a `WHERE` in another SQL statement); all six are now tests.

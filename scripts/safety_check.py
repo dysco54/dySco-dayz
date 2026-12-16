@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dySco-dayz safety check. Scans skills/, hooks/ and scripts/ for anything a public skill must not carry.
+"""dySco-dayz safety check: a lightweight pattern scanner for skills/, hooks/ and scripts/.
 
 Usage: python scripts/safety_check.py [repo_root]
 Exit 0 when clean, 1 with one line per finding. Standard library only.
@@ -7,8 +7,14 @@ Exit 0 when clean, 1 with one line per finding. Standard library only.
 Fails on: undeclared network calls in scripts, tracking, eval, encoded blobs, binaries,
 hidden Unicode, prompt-injection phrasing, secrets, and pipe-to-shell installs.
 A skill may make network calls only if its SKILL.md front matter has a `network:` line
-naming them.
+naming them (`network: none`, `no` or `false` declares nothing).
+
+Limits: it matches a fixed list of patterns. A clean result means none of those patterns were
+found in the files it lists as scanned. It does not prove code has no network, tracking or
+injection behaviour; read new scripts by hand. Exit 2 when the root is missing or holds nothing
+to scan, so an empty scan is never reported as clean.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,8 +22,11 @@ from pathlib import Path
 SCRIPT_EXT = {".py", ".sh", ".bash", ".js", ".mjs", ".cjs", ".ts", ".ps1", ".rb", ".pl"}
 
 NETWORK = re.compile(r"\b(curl|wget|httpx|aiohttp|urllib|http\.client|requests\.(get|post|put|delete|session)"
-                     r"|socket\.(socket|create_connection)|fetch\s*\(|XMLHttpRequest|Invoke-WebRequest"
-                     r"|Invoke-RestMethod|irm|iwr|nc|netcat|scp|ssh)\b", re.I)
+                     r"|socket\.(socket|create_connection)|XMLHttpRequest|Invoke-WebRequest"
+                     r"|Invoke-RestMethod|irm|iwr|nc|netcat|scp|ssh|axios|node-fetch|undici|ftp|telnet"
+                     r"|https?\.(get|request)|net\.(connect|createConnection)|tls\.connect|dgram"
+                     r"|WebSocket|EventSource|sendBeacon)\b"
+                     r"|\bfetch\s*\(", re.I)
 TRACKING_IN_SCRIPT = re.compile(r"\b(telemetry|analytics|posthog|mixpanel|amplitude|segment\.io"
                                 r"|sentry_sdk|@sentry|gtag|datadog)\b", re.I)
 TRACKING_ANYWHERE = re.compile(r"utm_[a-z]+=|googletagmanager\.com|google-analytics\.com|posthog\.com"
@@ -51,7 +60,31 @@ def declares_network(skill_md):
     except (OSError, UnicodeDecodeError):
         return False
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
-    return bool(m and re.search(r"^network:\s*\S", m.group(1), re.M))
+    line = m and re.search(r"^network:(.*)$", m.group(1), re.M)
+    if not line:
+        return False
+    value = line.group(1).strip().strip("\"'").strip(" .").lower()
+    return value not in ("", "none", "no", "false", "n/a", "na", "nothing", "off")
+
+
+def hook_commands(text):
+    """Command strings inside a hooks JSON file, which run as shell commands."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return []
+    out, stack = [], [data]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("command", "commandWindows") and isinstance(value, str):
+                    out.append(value)
+                else:
+                    stack.append(value)
+        elif isinstance(node, list):
+            stack.extend(node)
+    return out
 
 
 def skill_root(path, root):
@@ -83,6 +116,13 @@ def scan_file(path, root, exempt_log):
     add(BLOB, "encoded blob")
     add(TRACKING_ANYWHERE, "tracking link or tracker script")
     add(PIPE_TO_SHELL, "pipe download into a shell")
+    if path.suffix.lower() == ".json":
+        for command in hook_commands(text):
+            for regex, label in ((NETWORK, "undeclared network call in a hook command"),
+                                 (EVAL, "eval in a hook command"),
+                                 (TRACKING_IN_SCRIPT, "tracking in a hook command")):
+                if regex.search(command):
+                    findings.append(f"{label}: {command[:80]}")
     if is_script(path, text) and path.relative_to(root).as_posix() in EXEMPT_FILES:
         exempt_log.append(path)
     elif is_script(path, text):
@@ -96,26 +136,37 @@ def scan_file(path, root, exempt_log):
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
-    failures, exempt = 0, []
+    if not root.is_dir():
+        print(f"safety check: root not found: {root}")
+        return 2
+    failures, exempt, scanned, found, missing = 0, [], 0, [], []
     for folder in ("skills", "hooks", "scripts"):
         base = root / folder
         if not base.is_dir():
+            missing.append(folder)
             continue
+        found.append(folder)
         for path in sorted(p for p in base.rglob("*") if p.is_file()):
             if path.resolve() == Path(__file__).resolve():
                 continue  # the checker holds the patterns it looks for; it cannot scan itself
             if "__pycache__" in path.parts:
                 continue
+            scanned += 1
             for finding in scan_file(path, root, exempt):
                 print(f"FAIL {path.relative_to(root).as_posix()}: {finding}")
                 failures += 1
     for path in exempt:
         print(f"EXEMPT {path.relative_to(root).as_posix()}: listed detector file; network, eval and tracking"
               " words not checked (secrets, hidden text, blobs and injection still are). Review by hand.")
+    print(f"scanned {scanned} file(s) in: {', '.join(found) or 'none'}"
+          + (f"; not found: {', '.join(missing)}" if missing else ""))
+    if not scanned:
+        print("safety check: nothing scanned, so no result. Point it at a repo with skills/.")
+        return 2
     if failures:
         print(f"{failures} finding(s). Public skills must stay plain, local and readable.")
         return 1
-    print("safety check: clean")
+    print("safety check: clean for the patterns it knows (a pattern scan, not a guarantee)")
     return 0
 
 

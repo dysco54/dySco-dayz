@@ -17,7 +17,7 @@ Five advisors look at one decision from deliberately different angles, review ea
 ## Steps
 
 1. **Frame the question neutrally.** One paragraph: the decision, the options, what matters (money, time, risk, people), the constraints, and the facts known. Skim the user's files only if they point to them. No leaning toward an answer. Show the framing to the user in two lines before going on.
-2. **Five advisors, each alone.** Run each with only the framing, in separate subagents if you have them, otherwise one at a time without looking back at the others. 150 to 300 words each, fully committed to its angle:
+2. **Five advisors, each alone.** Run each with only the framing, in separate subagents if you have them. Without subagents, write them one at a time and call the result structured self-review in the verdict: the same context has seen every answer, so they are not independent. 150 to 300 words each, fully committed to its angle:
    - **Contrarian:** what goes wrong, the downside, the reason not to.
    - **First principles:** strip the assumptions; what is the problem really, and is this even the right question?
    - **Expansionist:** the upside if it works, and the bigger version nobody asked about.

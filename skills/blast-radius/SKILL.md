@@ -60,7 +60,7 @@ In the PR description, the full write-up:
 - **Not judged:** areas you did not examine, so nobody assumes you did.
 - **Before you merge:** the cheapest test that would catch the real bug, and the rollback path.
 
-Run the write-up through the humanizer skill. Cite real code only. Strip anything private before it goes somewhere public.
+If the user has a humanizer skill, run the write-up through it; if not, write plainly: short sentences, no filler. Cite real code only. Strip anything private before it goes somewhere public.
 
 ## Measured
 
