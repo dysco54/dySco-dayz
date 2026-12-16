@@ -19,7 +19,7 @@ Installed to `~/.codex/plugins/cache/dysco-dayz/dysco-dayz/0.1.0`. Run in a thro
 | Skill discovery | Passed: the model listed 23 `dysco-dayz:` skills. `handoff` was not listed, which is what `allow_implicit_invocation: false` should do |
 | Explicit call of a user-only skill | Passed: `$dysco-dayz:handoff ...` loaded the skill (the model quoted its `# Handoff` heading) |
 | Guard hook, untrusted | As documented: no guard message; the delete was stopped by the user's own Codex exec policy instead, and `src/keep.txt` survived |
-| Guard hook, trusted, blocking a delete | NOT YET RUN: needs the hook trusted by hand in `/hooks` |
-| A permitted command passes the trusted guard | NOT YET RUN |
+| Guard hook, trusted, blocking a delete | Not run |
+| A permitted command passes the trusted guard | Not run |
 
 Not tested: macOS, Linux Codex, Codex cloud tasks (plugin command hooks do not run there), Codex CLI 0.176 or later.
