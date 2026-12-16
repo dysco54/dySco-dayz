@@ -54,6 +54,16 @@ class ReviewFollowups(unittest.TestCase):
         self.assertNotIn("run every check once more", finish)
         self.assertIn("whole test suite", finish)
 
+    # Pilot 16/12/2026: tdd + verification cost 2.2x on a one-line edit and caught nothing extra
+    def test_dayz_tiny_route_is_one_quick_check(self):
+        text = read("dayz")
+        tiny = [l for l in text.splitlines() if l.startswith("- **Tiny:**")][0].lower()
+        self.assertIn("quick check", tiny)
+        self.assertNotIn("`tdd`", tiny)
+        self.assertIn("logic", tiny)  # a change that adds logic is not tiny
+        self.assertNotIn("never `tdd` and `verification`", text)
+        self.assertNotIn("go straight to tdd and verification", text.lower())
+
     # Further refinements: standalone skills, honest self-review, audit coverage
     def test_blast_radius_works_without_humanizer(self):
         low = read("blast-radius").lower()
