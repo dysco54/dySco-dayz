@@ -25,7 +25,7 @@ Text that is only written to a file (`cat > script.sh <<EOF`) is not checked; te
 
 ## What it never does
 
-No network calls, no files written, no logs. It reads the command, prints a decision, and exits. If Python is missing or the input is unreadable, it allows the command rather than blocking your shell.
+No network calls, no files written, no logs. It reads the command, prints a decision, and exits. If Python is missing it allows the command but shows a "guard is OFF" message on every shell call until Python is back on PATH. If the input is unreadable, it allows the command rather than blocking your shell.
 
 ## Limits
 

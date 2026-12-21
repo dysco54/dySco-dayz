@@ -223,6 +223,27 @@ class GuardDecisions(unittest.TestCase):
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(json.loads(proc.stdout)["hookSpecificOutput"]["permissionDecision"], DENY)
 
+    def test_launcher_warns_when_no_python_works(self):
+        # A machine where python3, python and py all fail (e.g. Windows with only the Store stubs):
+        # the guard cannot run, so the launcher must say so instead of allowing in silence.
+        import os
+        import tempfile
+        launcher = GUARD.parent / "guard.sh"
+        payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "rm -rf /"}})
+        with tempfile.TemporaryDirectory() as fake:
+            for name in ("python3", "python", "py"):
+                stub = Path(fake) / name
+                stub.write_text("#!/bin/sh\nexit 1\n", newline="\n")
+                stub.chmod(0o755)
+            env = dict(os.environ, PATH=fake + os.pathsep + os.environ["PATH"])
+            proc = subprocess.run(["sh", str(launcher)], input=payload, capture_output=True,
+                                  text=True, timeout=20, env=env)
+        self.assertEqual(proc.returncode, 0)  # still never blocks the shell
+        out = json.loads(proc.stdout)
+        self.assertNotIn("hookSpecificOutput", out)  # no decision: it could not check the command
+        self.assertIn("guard is OFF", out["systemMessage"])
+        self.assertIn("Python", out["systemMessage"])
+
     def test_bad_input_never_blocks(self):
         proc = subprocess.run([sys.executable, str(GUARD)], input="not json",
                               capture_output=True, text=True, timeout=10)
