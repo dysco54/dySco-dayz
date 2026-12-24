@@ -22,6 +22,11 @@ class WorktreesSkill(unittest.TestCase):
             with self.subTest(word=word):
                 self.assertIn(word, text)
 
+    def test_clean_up_looks_at_ignored_files(self):
+        """Git deletes them with the folder and says nothing, and a plain status does not show them."""
+        clean_up = PATH.read_text(encoding="utf-8").split("## Clean up", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("status --porcelain --ignored", clean_up)
+
     def test_sections(self):
         text = PATH.read_text(encoding="utf-8")
         self.assertIn("## Measured", text)
