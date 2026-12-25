@@ -42,6 +42,8 @@ A lesson about this project goes in `docs/lessons/` and rides on the change that
 
 Push the branches the first row lists, finished or not: a pushed branch is a backup and puts nothing live. Give a commit on no branch a branch first. In a public repo a push publishes, so read the diff for names, keys and private details before it.
 
+Read the repo's other documents now too, because correcting one takes a pull request: status pages, set-up and recovery guides, rules for agents, lists of open items. Search them for the words for waiting in step 5, and for the old name of anything that moved, was renamed or was switched on or off. A plan or a dated record keeps its words and gets one line at the top saying it is history.
+
 Commit only files you changed and can explain. Never commit a secret, a database or someone else's edits to make a status line clean. In docs and on the website, claim only what you have checked the product does.
 
 ## 4. Remove finished worktrees
@@ -64,7 +66,7 @@ They come last because they record how it all ended.
 
 **Update.** In each note about this work, put the result first: what is merged or live, since when, and the command that checks it again. Correct the old line. Don't add a second one below that says the opposite.
 
-**Look for stale ones.** Search all notes, memory, rules, docs and reminders the agent reads, then open what the search finds:
+**Look for stale ones.** Search all notes, memory, rules and reminders the agent reads (the repo's documents were done in step 3), then open what the search finds:
 - words for waiting: draft, not released, waiting for, in progress, next step
 - things that are gone: files, branches, worktrees, tools, machines, links that lead nowhere
 - dates that have passed, and two notes on one topic
