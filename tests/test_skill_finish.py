@@ -62,6 +62,15 @@ class FinishSkill(unittest.TestCase):
             with self.subTest(rule=must):
                 self.assertIn(must, places)
 
+    def test_the_repos_own_documents_are_read_while_a_pull_request_can_carry_them(self):
+        """Its first real job found stale lines in 29 of a repo's documents in step 5, and correcting them took one more pull request."""
+        places, notes = section(self.text, "3.").lower(), section(self.text, "5.").lower()
+        for must in ("other documents", "pull request", "words for waiting", "old name", "history"):
+            with self.subTest(rule=must):
+                self.assertIn(must, places)
+        search = next(l for l in notes.splitlines() if l.startswith("**look for stale ones.**"))
+        self.assertIn("step 3", search, "say where the repo's documents were done, or they are read twice or not at all")
+
     def test_never_forces(self):
         trees = section(self.text, "4.")
         for must in ("--force", "-D", "rm -rf"):
