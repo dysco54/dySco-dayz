@@ -40,7 +40,8 @@ Say the route before starting, as a short numbered list: skill, then why. Skip a
 | 11 | `qa` | pages, forms or front-end code changed | click through at phone and desktop width |
 | 12 | `security` | sign-in, permissions, user input, secrets, uploads or payments | independent audit before merge |
 | 13 | `lessons` | something went wrong or surprised you | record it for the next plan |
-| 14 | `handoff` | the context is getting full or the user stops here | suggest the user run `/handoff`; it is user-only, so never run it yourself |
+| 14 | `finish` | the job is done, or the user is closing the session | notes, worktrees, docs and pushes are left current; it asks before a merge, release or deploy |
+| 15 | `handoff` | the context is getting full or the user stops here | suggest the user run `/handoff`; it is user-only, so never run it yourself |
 
 A costly, hard-to-reverse choice in any route (pricing, hiring, a big build, a move) can go to `council` first, for five views and a verdict.
 

@@ -21,6 +21,7 @@ The guard checks command text. It reads common shell forms (wrappers like `sudo 
 | [dayz](skills/dayz/SKILL.md) | The front door: `/dayz <task>` picks the skills a task needs, in order, and says why; `/dayz stats` shows local usage counts |
 | [guard](skills/guard/SKILL.md) | Asks before destructive shell commands, blocks catastrophic ones |
 | [handoff](skills/handoff/SKILL.md) | Saves a handoff note so a fresh session can carry on the work (you run it with `/handoff`) |
+| [finish](skills/finish/SKILL.md) | Closes out a finished job: notes and memory current, stale ones archived, finished worktrees gone, every place on its latest version. Asks before a merge, release or deploy |
 | [spec](skills/spec/SKILL.md) | Turns a settled design into a short spec with pass/fail checks |
 | [tickets](skills/tickets/SKILL.md) | Cuts a spec into one-session tickets with blocked-by links |
 | [blast-radius](skills/blast-radius/SKILL.md) | Finds what a change breaks beyond its diff and proves it by running the code |
@@ -63,7 +64,7 @@ codex plugin marketplace add dysco54/dySco-dayz
 codex plugin add dysco-dayz@dysco-dayz
 ```
 
-All 24 skills load as `dysco-dayz:<name>`; type `$` in Codex to pick one, for example `$dysco-dayz:dayz fix the login bug`. Then run `codex`, type `/hooks` and trust the dySco-dayz guard; Codex runs no plugin hook until you do. Differences from Claude Code:
+All 25 skills load as `dysco-dayz:<name>`; type `$` in Codex to pick one, for example `$dysco-dayz:dayz fix the login bug`. Then run `codex`, type `/hooks` and trust the dySco-dayz guard; Codex runs no plugin hook until you do. Differences from Claude Code:
 
 - The guard blocks instead of asking, because Codex hooks cannot ask. The block tells the agent to show you the command so you can run it yourself.
 - The usage log never fires (Codex has no Skill tool to watch), so `/dayz stats` counts Claude Code use only.

@@ -77,7 +77,7 @@ class CodexPackaging(unittest.TestCase):
 
     def test_every_skill_is_in_the_bundle(self):
         skills = [p for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").is_file()]
-        self.assertEqual(len(skills), 24)
+        self.assertEqual(len(skills), 25)
 
 
 if __name__ == "__main__":

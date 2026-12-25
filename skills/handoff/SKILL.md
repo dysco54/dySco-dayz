@@ -24,6 +24,7 @@ Never save it to the system temp folder, which gets cleared.
 1. If the user gave an argument, it says what the next session is for. Shape the note around that.
 2. Re-check live state now, do not copy it from memory of the conversation: current branch, uncommitted changes, open PRs, what was pushed. A note that is wrong on the first command wastes the next session.
 3. Find what already holds the detail: specs, plans, PRs, issues, commits, ADRs. Link to them by path or URL instead of repeating them.
+4. Is the job finished? Run the `finish` skill first, if you have it, so the note says how things ended. If the context is nearly full, write the note first and make `finish` its next step.
 
 ## The note
 

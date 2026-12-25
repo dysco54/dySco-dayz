@@ -1,0 +1,32 @@
+{
+  "should": [
+    "/finish",
+    "That's the job done. Finish up: update the notes, clear the old ones and get everything pushed",
+    "Wrap up this session properly before I close it",
+    "We're done here, make sure memory, docs, the website and the main branch are all on the latest version",
+    "Close out this job: no stale notes, no leftover worktrees, nothing unpushed",
+    "Tidy up after this build so nothing out of date is left behind"
+  ],
+  "should_not": [
+    {
+      "prompt": "Finish the failing test for the discount rule, then write the code",
+      "belongs_to": "tdd"
+    },
+    {
+      "prompt": "Clean up my old worktrees, nothing else",
+      "belongs_to": "worktrees"
+    },
+    {
+      "prompt": "My context is nearly full, save a note for the next session",
+      "belongs_to": "handoff"
+    },
+    {
+      "prompt": "Run the tests again and tell me whether the export fix is really done",
+      "belongs_to": "verification"
+    },
+    {
+      "prompt": "Prune the lessons folder, some of those lessons no longer hold",
+      "belongs_to": "lessons"
+    }
+  ]
+}

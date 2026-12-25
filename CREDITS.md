@@ -19,6 +19,6 @@ dySco-dayz takes ideas from these projects. Code and text here are rewritten, no
 | [karpathy/llm-council](https://github.com/karpathy/llm-council), [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council) | none stated | `council`: ideas only, no text used |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | none stated | ideas only, no text used |
 
-`dayz` draws on the plan stages of all the sources above.
+`dayz` draws on the plan stages of all the sources above. `finish` is our own closing checklist; its worktree checks build on `worktrees`.
 
 Each MIT licence asks that its copyright notice travel with substantial portions of the software. The notices above are kept here for that reason.
